@@ -1,0 +1,185 @@
+cmake_minimum_required(VERSION 3.20)
+project(Mutavex VERSION 0.1.0 LANGUAGES C)
+include(GNUInstallDirs)
+include(CTest)
+option(MUTAVEX_BUILD_AVX2 "Build the explicitly selected AVX2 backend" OFF)
+option(MUTAVEX_BUILD_MATHEMATICAL_VERIFICATION "Build native mathematical verification programs" OFF)
+option(MUTAVEX_BUILD_FORMAL_VERIFICATION "Register optional solver-backed verification" OFF)
+option(MUTAVEX_BUILD_BENCHMARKS "Build native derivation benchmark" OFF)
+option(MUTAVEX_BUILD_EXAMPLES "Build the minimal C consumer example" OFF)
+option(MUTAVEX_SANITIZERS "Instrument native targets with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
+function(mutavex_configure_target target)
+  target_include_directories(${target} PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+  target_compile_features(${target} PUBLIC c_std_11)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /WX)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror)
+  endif()
+  if(MUTAVEX_SANITIZERS)
+    if(NOT CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" OR WIN32)
+      message(FATAL_ERROR "MUTAVEX_SANITIZERS requires GCC or Clang on a supported Unix host")
+    endif()
+    target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+    target_link_options(${target} PRIVATE -fsanitize=address,undefined -fno-sanitize-recover=all)
+  endif()
+endfunction()
+
+add_library(mutavex SHARED src/mutavex.c)
+add_library(Mutavex::mutavex ALIAS mutavex)
+mutavex_configure_target(mutavex)
+set_target_properties(mutavex PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 0)
+if(MSVC)
+  target_link_options(mutavex PRIVATE "/EXPORT:mutavex_derive")
+endif()
+
+if(MUTAVEX_BUILD_AVX2)
+  if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64|i.86)$")
+    message(FATAL_ERROR "The AVX2 backend requires an x86 target")
+  endif()
+  include(CheckCSourceRuns)
+  if(MSVC)
+    check_c_source_runs("#include <intrin.h>\nint main(void){int r[4];__cpuid(r,1);if(!(r[2]&(1<<27))||!(r[2]&(1<<28)))return 1;if((_xgetbv(0)&6)!=6)return 1;__cpuidex(r,7,0);return (r[1]&(1<<5))?0:1;}" MUTAVEX_HOST_AVX2)
+  else()
+    check_c_source_runs("int main(void){__builtin_cpu_init();return __builtin_cpu_supports(\"avx2\")?0:1;}" MUTAVEX_HOST_AVX2)
+  endif()
+  if(NOT MUTAVEX_HOST_AVX2)
+    message(FATAL_ERROR "AVX2 was requested but CPU and operating-system YMM-state support was not verified")
+  endif()
+  add_library(mutavex_avx2 SHARED src/mutavex.c)
+  add_library(Mutavex::mutavex_avx2 ALIAS mutavex_avx2)
+  target_compile_definitions(mutavex_avx2 PRIVATE MUTAVEX_USE_AVX2=1)
+  if(MSVC)
+    target_compile_options(mutavex_avx2 PRIVATE /arch:AVX2)
+  else()
+    target_compile_options(mutavex_avx2 PRIVATE -mavx2)
+  endif()
+  mutavex_configure_target(mutavex_avx2)
+  set_target_properties(mutavex_avx2 PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 0)
+  if(MSVC)
+    target_link_options(mutavex_avx2 PRIVATE "/EXPORT:mutavex_derive")
+  endif()
+endif()
+
+install(TARGETS mutavex EXPORT MutavexTargets
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+if(TARGET mutavex_avx2)
+  install(TARGETS mutavex_avx2 EXPORT MutavexTargets
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+endif()
+install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(EXPORT MutavexTargets NAMESPACE Mutavex:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Mutavex)
+include(CMakePackageConfigHelpers)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/MutavexConfig.cmake
+  "include(\"\${CMAKE_CURRENT_LIST_DIR}/MutavexTargets.cmake\")\n")
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/MutavexConfigVersion.cmake
+  VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/MutavexConfig.cmake
+  ${CMAKE_CURRENT_BINARY_DIR}/MutavexConfigVersion.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Mutavex)
+
+if(BUILD_TESTING)
+  find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+  file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+  configure_file(evidence/controller-configurations.csv.gz ${CMAKE_CURRENT_BINARY_DIR}/evidence/controller-configurations.csv.gz COPYONLY)
+  execute_process(
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/verification/prepare_evidence.py
+      ${CMAKE_CURRENT_BINARY_DIR}/evidence/controller-configurations.csv.gz
+      ${CMAKE_CURRENT_BINARY_DIR}/evidence/controller-configurations.csv
+    RESULT_VARIABLE MUTAVEX_EVIDENCE_PREPARE_RESULT
+    ERROR_VARIABLE MUTAVEX_EVIDENCE_PREPARE_ERROR)
+  if(NOT MUTAVEX_EVIDENCE_PREPARE_RESULT EQUAL 0)
+    message(FATAL_ERROR "Unable to prepare compressed mathematical verification fixture: ${MUTAVEX_EVIDENCE_PREPARE_ERROR}")
+  endif()
+  add_executable(test_derivation tests/test_derivation.c)
+  target_include_directories(test_derivation PRIVATE include)
+  mutavex_configure_target(test_derivation)
+  add_test(NAME test_derivation COMMAND test_derivation)
+  add_test(NAME test_reference COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_reference.py $<TARGET_FILE:mutavex>)
+  add_test(NAME test_public_api COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_public_api.py $<TARGET_FILE:mutavex>)
+  add_test(NAME test_evidence_integrity COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/verification/verify_manifest.py ${CMAKE_CURRENT_SOURCE_DIR})
+  if(MUTAVEX_SANITIZERS)
+    execute_process(COMMAND ${CMAKE_C_COMPILER} -print-file-name=libasan.so OUTPUT_VARIABLE MUTAVEX_ASAN OUTPUT_STRIP_TRAILING_WHITESPACE)
+    execute_process(COMMAND ${CMAKE_C_COMPILER} -print-file-name=libubsan.so OUTPUT_VARIABLE MUTAVEX_UBSAN OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(NOT EXISTS "${MUTAVEX_ASAN}" OR NOT EXISTS "${MUTAVEX_UBSAN}")
+      message(FATAL_ERROR "Could not locate ASan and UBSan runtimes for Python-hosted tests")
+    endif()
+    set(MUTAVEX_PYTHON_SAN_ENV "LD_PRELOAD=${MUTAVEX_ASAN}:${MUTAVEX_UBSAN};LSAN_OPTIONS=detect_leaks=0;ASAN_OPTIONS=halt_on_error=1:abort_on_error=1;UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1")
+    set_tests_properties(test_reference PROPERTIES ENVIRONMENT "${MUTAVEX_PYTHON_SAN_ENV}")
+    set_tests_properties(test_public_api PROPERTIES ENVIRONMENT "${MUTAVEX_PYTHON_SAN_ENV}")
+  endif()
+  if(TARGET mutavex_avx2)
+    add_test(NAME test_reference_avx2 COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_reference.py $<TARGET_FILE:mutavex_avx2>)
+    if(MUTAVEX_SANITIZERS)
+      set_tests_properties(test_reference_avx2 PROPERTIES ENVIRONMENT "${MUTAVEX_PYTHON_SAN_ENV}")
+    endif()
+  endif()
+
+  if(MUTAVEX_BUILD_MATHEMATICAL_VERIFICATION)
+    function(add_analysis_test name source)
+      add_executable(test_${name} verification/${source})
+      mutavex_configure_target(test_${name})
+      if(UNIX)
+        target_link_libraries(test_${name} PRIVATE m)
+      endif()
+      add_test(NAME test_${name} COMMAND test_${name} ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+    endfunction()
+    add_analysis_test(differential_properties test_differential_properties.c)
+    add_executable(test_linear_correlations verification/test_linear_correlations.c)
+    mutavex_configure_target(test_linear_correlations)
+    if(UNIX)
+      target_link_libraries(test_linear_correlations PRIVATE m)
+    endif()
+    add_test(NAME test_linear_correlations COMMAND test_linear_correlations ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+    add_executable(test_integral_properties verification/test_integral_properties.c verification/integral_reference.c)
+    mutavex_configure_target(test_integral_properties)
+    if(UNIX)
+      target_link_libraries(test_integral_properties PRIVATE m)
+    endif()
+    add_test(NAME test_integral_properties COMMAND test_integral_properties ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+    add_executable(test_related_keys verification/test_related_keys.c)
+    mutavex_configure_target(test_related_keys)
+    add_test(NAME test_related_keys COMMAND test_related_keys ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+    add_analysis_test(state_reconstruction test_state_reconstruction.c)
+  endif()
+
+  if(MUTAVEX_BUILD_FORMAL_VERIFICATION)
+    execute_process(COMMAND ${Python3_EXECUTABLE} -c "import z3, bitwuzla, pycryptosat"
+      RESULT_VARIABLE MUTAVEX_FORMAL_IMPORTS ERROR_VARIABLE MUTAVEX_FORMAL_ERROR)
+    if(NOT MUTAVEX_FORMAL_IMPORTS EQUAL 0)
+      message(FATAL_ERROR "Solver verification was requested, but z3, bitwuzla, and pycryptosat are required: ${MUTAVEX_FORMAL_ERROR}")
+    endif()
+    add_library(mutavex_verification_adapter SHARED verification/native_adapter.c)
+    mutavex_configure_target(mutavex_verification_adapter)
+    add_test(NAME test_symbolic_properties COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/verification/test_symbolic_properties.py
+      --phase verify --evidence-dir ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+    add_test(NAME test_formal_properties COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/verification/test_formal_properties.py
+      --adapter $<TARGET_FILE:mutavex_verification_adapter>
+      --evidence-dir ${CMAKE_CURRENT_BINARY_DIR}/evidence)
+  endif()
+endif()
+
+if(MUTAVEX_BUILD_BENCHMARKS)
+  add_executable(benchmark_derivation benchmarks/benchmark_derivation.c)
+  target_link_libraries(benchmark_derivation PRIVATE mutavex)
+  mutavex_configure_target(benchmark_derivation)
+endif()
+
+if(MUTAVEX_BUILD_EXAMPLES)
+  add_executable(mutavex_minimal examples/minimal.c)
+  target_link_libraries(mutavex_minimal PRIVATE mutavex)
+  mutavex_configure_target(mutavex_minimal)
+endif()

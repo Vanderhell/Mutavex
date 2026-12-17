@@ -1,0 +1,6 @@
+{
+  "cell_rows": 131072,
+  "context_bit_change_calls_per_implementation": 14480,
+  "key_bit_change_calls_per_implementation": 27776,
+  "paired_cell_baselines": 1048576
+}

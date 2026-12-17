@@ -1,0 +1,28 @@
+{
+  "builds": {
+    "clang_asan_ubsan": "PASS; 4/4 CTest",
+    "clang_release_avx2": "PASS; 4/4 CTest",
+    "gcc_asan_ubsan": "PASS; 4/4 CTest",
+    "gcc_release_avx2": "PASS; 4/4 CTest",
+    "msvc_release_avx2": "PASS; 4/4 CTest"
+  },
+  "exported_production_symbols": [
+    "mutavex_derive"
+  ],
+  "gates": {
+    "gcc_avx2_symbols": "exactly mutavex_derive",
+    "gcc_scalar_symbols": "exactly mutavex_derive",
+    "gcc_shared_library_dependencies": [
+      "libc.so.6"
+    ],
+    "installed_package_c_consumer": "PASS",
+    "msvc_scalar_exports": "exactly mutavex_derive",
+    "portable_scalar_build_without_avx2": "PASS",
+    "production_heap_imports": [
+      "none detected"
+    ],
+    "production_openssl_dependency": false,
+    "production_solver_dependency": false
+  },
+  "source_fingerprint_sha256": "1f92819a0eacdc367b500e393bb8d2a73a7834eef2a030c9813eb1d079986923"
+}

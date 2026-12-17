@@ -1,0 +1,49 @@
+{
+  "compiler": "GCC 13.3.0",
+  "configuration": "Release, -O3 -DNDEBUG; AVX2 adapter compiled with -mavx2",
+  "exact_source_revision": "not recorded",
+  "hardware_provenance": "Exact historical CPU is not recorded. No hardware is attributed to these measurements.",
+  "measurement_dates_utc": {
+    "fixed_batch_performance.csv": "2026-12-16T17:20:22.327065Z",
+    "flexible_batch_performance.csv": "2026-12-16T19:38:41.142781Z"
+  },
+  "measurements": [
+    {
+      "historical_input_artifact": "not retained under its internal filename",
+      "labels_sanitized": true,
+      "public_path": "evidence/fixed_batch_performance.csv",
+      "public_sha256": "a160f1a11706d7869ab0aa1328fab6fa026dad7b234c2f246e96464245fcd075",
+      "recovered_source_sha256": "81cee116de1f38da15fd5588579d18b25045ce8cc7a76256d2fa16a5b1d104e9",
+      "rows": 3360,
+      "source_revision": "not recorded"
+    },
+    {
+      "historical_input_artifact": "not retained under its internal filename",
+      "labels_sanitized": true,
+      "public_path": "evidence/flexible_batch_performance.csv",
+      "public_sha256": "0e13f74df5f42553589d6b57bb0be7352ac75993d60440c6fad0b4433c666b57",
+      "recovered_source_sha256": "33afe1a113e47018e798a5f79c808740157b35b61f6d6c385fd2b6cf4cf64c46",
+      "rows": 13720,
+      "source_revision": "not recorded"
+    }
+  ],
+  "optimization": "-O3 -DNDEBUG",
+  "source_fingerprint": "7AF8D3E9D209871C303D72A29C9C7B026C26931D9C92519A767AADAFDCD1DF1E",
+  "summary": {
+    "benchmark_hardware_provenance": "exact historical CPU unrecorded",
+    "fixed_eight_lane_batch_speedup_by_key_bytes": {
+      "128": 3.291,
+      "16": 3.552,
+      "256": 3.224,
+      "32": 3.693,
+      "64": 3.457
+    },
+    "flexible_eight_lane_mixed_batch_speedup_by_key_bytes": {
+      "128": 2.15,
+      "16": 2.204,
+      "256": 2.228,
+      "32": 2.101,
+      "64": 2.143
+    }
+  }
+}

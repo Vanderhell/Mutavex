@@ -1,0 +1,10 @@
+{
+  "arbitrary_internal_state_reconstructions": 4096,
+  "arbitrary_state_preimage_exponents_bits": {
+    "128_words": 3840,
+    "16_words": 256,
+    "32_words": 768,
+    "64_words": 1792
+  },
+  "restricted_candidate_states": 328960
+}

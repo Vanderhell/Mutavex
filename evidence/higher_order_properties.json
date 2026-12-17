@@ -1,0 +1,15 @@
+{
+  "complete_zero_derivatives_in_retained_sets": 0,
+  "context_cube_derivations": 1118464,
+  "output_counter_cube_orders": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "state_cube_orders": [
+    4,
+    8,
+    12
+  ]
+}

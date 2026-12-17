@@ -1,0 +1,10 @@
+{
+  "Bitwuzla": "0.11.1",
+  "CLAASP_Sage_clean_snapshot_checks": "PASS; 64 cells and 64 pairs verified against independent reference and native adapter",
+  "CLAASP_Sage_historical_concrete_checks": "PASS; previous result preserved",
+  "CryptoMiniSat": "5.18.1",
+  "cell_and_selected_differential_negations": "UNSAT",
+  "controller_equivalence_queries": "SAT with native confirmation",
+  "nontrivial_identity_configuration": "SAT with native confirmation",
+  "unrestricted_composed_pair_inverse": "UNKNOWN at 30 seconds"
+}

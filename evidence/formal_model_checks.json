@@ -1,0 +1,264 @@
+{
+  "bitwuzla": "0.11.1",
+  "boundary_cases": 1728,
+  "cell_cases": 1024,
+  "claasp": {
+    "cell_cases": 64,
+    "claasp": "3.0.0",
+    "pair_cases": 64,
+    "sage": "10.10",
+    "status": "PASS",
+    "verified_against": [
+      "independent Python reference",
+      "clean-snapshot native adapter"
+    ]
+  },
+  "controller_queries": [
+    {
+      "b1": 1944823967,
+      "b2": 3624674789,
+      "constant": 3884303117,
+      "domain": 1229867348,
+      "native_cases": 1024,
+      "seconds": 2.178495367000096,
+      "stage": 0,
+      "status": "sat"
+    },
+    {
+      "b1": 1214679979,
+      "b2": 1268079148,
+      "constant": 3405602461,
+      "domain": 1229867348,
+      "native_cases": 1024,
+      "seconds": 0.8810402679999925,
+      "stage": 1,
+      "status": "sat"
+    },
+    {
+      "b1": 1294749693,
+      "b2": 286008076,
+      "constant": 3799567866,
+      "domain": 1145132097,
+      "native_cases": 1024,
+      "seconds": 9.051952426999947,
+      "stage": 0,
+      "status": "sat"
+    },
+    {
+      "b1": 822277648,
+      "b2": 309863225,
+      "constant": 3320867210,
+      "domain": 1145132097,
+      "native_cases": 1024,
+      "seconds": 5.223766942999987,
+      "stage": 1,
+      "status": "sat"
+    },
+    {
+      "b1": 3374227686,
+      "b2": 3066644579,
+      "constant": 3833645061,
+      "domain": 1179209292,
+      "native_cases": 1024,
+      "seconds": 7.490172177999966,
+      "stage": 0,
+      "status": "sat"
+    },
+    {
+      "b1": 3517333427,
+      "b2": 348452080,
+      "constant": 3354944405,
+      "domain": 1179209292,
+      "native_cases": 1024,
+      "seconds": 1.0979856190000419,
+      "stage": 1,
+      "status": "sat"
+    },
+    {
+      "b1": 722396173,
+      "b2": 347490998,
+      "constant": 3985427977,
+      "domain": 1330992208,
+      "native_cases": 1024,
+      "seconds": 1.9534484910000174,
+      "stage": 0,
+      "status": "sat"
+    },
+    {
+      "b1": 1152825490,
+      "b2": 301141483,
+      "constant": 3506727321,
+      "domain": 1330992208,
+      "native_cases": 1024,
+      "seconds": 1.3421980809999923,
+      "stage": 1,
+      "status": "sat"
+    }
+  ],
+  "cryptominisat": {
+    "concrete_model_cases": 128,
+    "controller_equivalence": {
+      "elapsed_seconds": 0.5208805409999968,
+      "model": {
+        "1": false,
+        "10": false,
+        "11": false,
+        "12": false,
+        "13": false,
+        "14": true,
+        "15": true,
+        "16": true,
+        "17": true,
+        "18": false,
+        "19": true,
+        "2": false,
+        "20": false,
+        "21": true,
+        "22": false,
+        "23": false,
+        "24": false,
+        "25": false,
+        "26": true,
+        "27": true,
+        "28": false,
+        "29": false,
+        "3": false,
+        "30": false,
+        "31": false,
+        "32": false,
+        "33": false,
+        "34": false,
+        "35": false,
+        "36": false,
+        "37": false,
+        "38": false,
+        "39": false,
+        "4": false,
+        "40": false,
+        "41": false,
+        "42": true,
+        "43": false,
+        "44": false,
+        "45": true,
+        "46": false,
+        "47": true,
+        "48": true,
+        "49": true,
+        "5": true,
+        "50": true,
+        "51": false,
+        "52": false,
+        "53": false,
+        "54": false,
+        "55": false,
+        "56": false,
+        "57": true,
+        "58": false,
+        "59": true,
+        "6": false,
+        "60": false,
+        "61": true,
+        "62": true,
+        "63": true,
+        "64": false,
+        "7": false,
+        "8": false,
+        "9": false
+      },
+      "status": "sat"
+    },
+    "exact_boolean_circuit": true,
+    "inverse_identity": {
+      "elapsed_seconds": 0.1393774890000259,
+      "model": {},
+      "status": "unsat"
+    },
+    "msb_differential": {
+      "elapsed_seconds": 0.10929937000003065,
+      "model": {},
+      "status": "unsat"
+    },
+    "sat_positive_control": {
+      "elapsed_seconds": 0.023244579999982307,
+      "model": {
+        "1": true
+      },
+      "status": "sat"
+    },
+    "unsat_positive_control": {
+      "elapsed_seconds": 0.022684155999968425,
+      "model": {},
+      "status": "unsat"
+    },
+    "version": "5.18.1",
+    "wall_seconds": 0.887701317000051
+  },
+  "derivation_cases": 32,
+  "formal": {
+    "affine_lsb_before_rotation": {
+      "seconds": 0.003542635000030714,
+      "status": "unsat"
+    },
+    "cell_inverse": {
+      "seconds": 0.06982848500001637,
+      "status": "unsat"
+    },
+    "conditional_xor_differential": {
+      "seconds": 0.121078951999948,
+      "status": "unsat"
+    },
+    "identity_b_eq_c": {
+      "seconds": 0.00013871300006940146,
+      "status": "unsat"
+    },
+    "msb_differential": {
+      "seconds": 0.007140828999922633,
+      "status": "unsat"
+    },
+    "pair_inverse": {
+      "seconds": 30.000041318999934,
+      "status": "unknown",
+      "values": {}
+    },
+    "pair_inverse_composed": {
+      "proof": "two unrestricted cell inverse obligations compose in reverse pair order",
+      "status": "unsat"
+    },
+    "pair_inverse_first_cell": {
+      "seconds": 0.05979350300003716,
+      "status": "unsat",
+      "values": {}
+    },
+    "pair_inverse_second_cell": {
+      "seconds": 0.05830752700001085,
+      "status": "unsat",
+      "values": {}
+    },
+    "sat_control": {
+      "seconds": 0.00688827700003003,
+      "status": "sat",
+      "values": {
+        "formal_a": 496662798,
+        "formal_b": 996351291,
+        "formal_c": 3465401882
+      }
+    },
+    "unsat_control": {
+      "seconds": 2.9368000014073914e-05,
+      "status": "unsat",
+      "values": {}
+    }
+  },
+  "frozen_output_blocks": 30,
+  "frozen_v1_fixtures": 5,
+  "inverse_cases": 1024,
+  "nontrivial_identity": {
+    "b": 3319247921,
+    "c": 3444018110,
+    "native_cases": 1024,
+    "seconds": 0.006303752999997414,
+    "status": "sat"
+  },
+  "pair_cases": 1024,
+  "seed": 3781173286
+}

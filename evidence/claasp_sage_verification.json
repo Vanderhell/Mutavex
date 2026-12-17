@@ -1,0 +1,20 @@
+{
+  "cell_comparisons": 64,
+  "claasp_version": "3.0.0",
+  "comparisons": [
+    "independent Python reference",
+    "clean-snapshot native adapter"
+  ],
+  "corrective_action": "Reused the installed Conda environment and prepended its bin directory to PATH, making SageMath and the bundled GAP executable available.",
+  "initial_root_cause": "The test helper only checked for a build-local formal-python/sage-env/bin/python. It did not search the existing user-local Conda environment. Invoking its Sage Python without activating its bin directory also left GAP outside PATH.",
+  "model": "CLAASP exact cell graph with modular shift-and-add multiplication and variable rotate components",
+  "pair_comparisons": 64,
+  "production_source_changed": false,
+  "sage_version": "10.10",
+  "seed": "0xE160E183",
+  "source_sha256_before_and_after": {
+    "include/mutavex.h": "1D469C62E795516C7D6099D0A563E30E34FED826AB07E0BB1FCF41C8D394E9C4",
+    "src/mutavex.c": "DB4F4421DEB902B66AE4AB9CEF077AE185B6CE39F5E96356DD32C12549B165ED"
+  },
+  "status": "PASS"
+}

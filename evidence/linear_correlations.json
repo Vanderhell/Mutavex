@@ -1,0 +1,7 @@
+{
+  "above_predeclared_simultaneous_bound": 0,
+  "cell_walsh_coefficients": 4194304,
+  "full_derivation_observations": 4096,
+  "maximum_observed_absolute_bias": 0.0140380859375,
+  "unit_magnitude_conditional_cell_correlations_observed": true
+}

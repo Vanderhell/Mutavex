@@ -1,0 +1,10 @@
+{
+  "symbolic_model": {
+    "cell_cases": 1000,
+    "derivation_cases": 500,
+    "frozen_output_blocks": 30,
+    "frozen_vectors": 5,
+    "permutation_cases": 1600,
+    "seed": 3775537190
+  }
+}

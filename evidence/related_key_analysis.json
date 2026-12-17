@@ -1,0 +1,5 @@
+{
+  "cross_profile_comparisons": 4096,
+  "mixed_key_context_derivatives": 31744,
+  "single_bit_pairs": 63488
+}

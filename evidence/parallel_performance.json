@@ -1,0 +1,17 @@
+{
+  "benchmark_hardware_provenance": "exact historical CPU unrecorded",
+  "fixed_eight_lane_batch_speedup_by_key_bytes": {
+    "128": 3.291,
+    "16": 3.552,
+    "256": 3.224,
+    "32": 3.693,
+    "64": 3.457
+  },
+  "flexible_eight_lane_mixed_batch_speedup_by_key_bytes": {
+    "128": 2.15,
+    "16": 2.204,
+    "256": 2.228,
+    "32": 2.101,
+    "64": 2.143
+  }
+}

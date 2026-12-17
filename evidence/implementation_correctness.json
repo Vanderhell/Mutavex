@@ -1,0 +1,17 @@
+{
+  "avx2_cell_lane_comparisons": 800000,
+  "cell_forward_inverse_cases_minimum": 100000,
+  "compiler_release_suites": {
+    "Clang": "25/25",
+    "GCC": "25/25",
+    "MSVC": "25/25"
+  },
+  "derivation_reference_comparisons": 1000,
+  "direct_permutation_comparisons": 1600,
+  "permutation_inverse_identities": 32000,
+  "permutation_inversion_states": 16000,
+  "selected_sanitizer_suites": {
+    "Clang_ASan_UBSan": "12/12",
+    "GCC_ASan_UBSan": "12/12"
+  }
+}

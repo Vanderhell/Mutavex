@@ -1,0 +1,9 @@
+{
+  "avx2_batch_helper_frame_bytes": 4288,
+  "avx2_max_call_path_stack_bytes": 5760,
+  "avx2_text_bytes": 14592,
+  "optimized_scalar_stack_bytes": 1384,
+  "optimized_scalar_text_bytes": 6218,
+  "reference_scalar_stack_bytes": 1240,
+  "reference_scalar_text_bytes": 2702
+}
