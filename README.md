@@ -24,7 +24,7 @@ A minimal consumer is in [`examples/minimal.c`](examples/minimal.c); build it wi
 
 ## Verification and performance
 
-The retained evidence includes C/Python byte comparisons, compiler and sanitizer tests, cell/permutation inversion, differential and Walsh measurements, cube/integral experiments, related-key and cross-profile comparisons, arbitrary-state reconstruction, and bounded solver checks. Selected cell properties were UNSAT under Bitwuzla and CryptoMiniSat encodings; an unrestricted composed pair query was UNKNOWN at its 30-second limit. CLAASP/Sage concrete checks passed on the clean snapshot: 64 cell and 64 pair comparisons against the independent reference and native adapter. These scoped results do not prove full-primitive security. See [verification](docs/VERIFICATION.md) and [security analysis](docs/SECURITY_ANALYSIS.md).
+The retained evidence includes C/Python byte comparisons, compiler and sanitizer tests, cell/permutation inversion, differential and Walsh measurements, cube/integral experiments, related-key and cross-profile comparisons, arbitrary-state reconstruction, and bounded solver checks. Selected cell properties were UNSAT under Bitwuzla and CryptoMiniSat encodings; an unrestricted composed pair query was UNKNOWN at its 30-second limit. CLAASP/Sage concrete checks passed on the clean snapshot: 64 cell and 64 pair comparisons against the independent reference and native adapter. Additional reduced-stage searches cover every prefix length but leave exact multi-stage linear and differential trail analysis unresolved. These scoped results do not prove full-primitive security. See [verification](docs/VERIFICATION.md) and [security analysis](docs/SECURITY_ANALYSIS.md).
 
 ### Independent Tool-Assisted Verification
 
@@ -36,10 +36,25 @@ The repository includes reproducible verification procedures, numerical evidence
 
 These results establish specific mathematical and implementation properties, but do not constitute a proof of the construction's overall cryptographic security.
 
-Release measurements are hardware-specific. On an AMD Ryzen 7 7730U with GCC 13.3.0 Release, the selected AVX2 one-byte latency ranged from 0.391 to 4.081 microseconds across profiles; 136-byte latency ranged from 1.151 to 7.983 microseconds. The matched 4096-byte throughput ranged from 884.8 MiB/s (16-byte key) to 109.0 MiB/s (256-byte key). Recovered eight-lane experiments measured 3.224x–3.693x batch speedup; flexible eight-lane mixed outputs measured 2.101x–2.228x. Their historical CSVs did not record exact hardware, so their hardware provenance is incomplete. Parallel derivation remains experimental verification functionality and is not included in the public API. Full measurements and stack/code-size figures are in [performance](docs/PERFORMANCE.md).
+Release measurements are hardware-specific. On an AMD Ryzen 7 7730U with GCC 13.3.0 Release, current AVX2 one-byte latency ranged from 0.387 to 3.983 microseconds across profiles; 136-byte latency ranged from 1.102 to 7.790 microseconds. Matched 4096-byte throughput ranged from 906.5 MiB/s (16-byte key) to 111.2 MiB/s (256-byte key). Current fixed eight-lane measurements had 3.48x median batch speedup over eight sequential AVX2 calls; flexible batch speedup ranged from approximately 1.00x at one lane to 3.09x at eight lanes. Earlier recovered parallel runs have incomplete hardware provenance and are marked separately. Parallel derivation remains experimental verification functionality and is not included in the public API. Full measurements and stack/code-size figures are in [performance](docs/PERFORMANCE.md). Constant-time evaluation used GCC and Clang, Valgrind taint analysis, dudect, and assembly inspection; the finite results and limitations are in [security analysis](docs/SECURITY_ANALYSIS.md).
 
 ## Security and licensing
 
 Local identities and controller equivalences, deterministic conditional differentials, unit-magnitude conditional linear correlations, counter-translation invariance, and the inconclusive solver results are recorded rather than hidden. Statistical tests do not establish pseudorandomness. Supported key size does not establish a matching security strength, and deterministic derivation creates no entropy. No security equivalence to SHAKE256 has been established.
 
 Original Mutavex code is licensed under Apache-2.0; see [`LICENSE`](LICENSE). External verification and benchmark tools remain separate optional software described in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Browser playground
+
+The [Mutavex Playground](docs/demo/index.html) compiles and runs the production scalar C implementation as WebAssembly. Derivations run locally in the browser; the page does not transmit or persist entered keys. Treat it as a demonstration only and do not enter production secrets.
+
+To rebuild the WebAssembly assets with Emscripten from the repository root:
+
+```sh
+emcc -O3 -std=c11 -Iinclude src/mutavex.c docs/demo/wasm_api.c \
+  -sMODULARIZE=1 -sEXPORT_NAME=MutavexModule -sALLOW_MEMORY_GROWTH=1 \
+  -sEXPORTED_FUNCTIONS='["_mutavex_demo_derive","_malloc","_free"]' \
+  -o docs/demo/mutavex.js
+```
+
+Serve `docs/demo/` over HTTP (for example, `python3 -m http.server 8000 --directory docs/demo`) and open `http://localhost:8000`. Static GitHub Pages can serve this directory; hosting has not been activated by this project.

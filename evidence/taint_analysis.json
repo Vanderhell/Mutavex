@@ -1,0 +1,102 @@
+{
+  "gcc": {
+    "compiler": "GCC 13.3.0",
+    "objdump": "GNU objdump 2.42",
+    "flags": "-O3 -DNDEBUG; AVX2 -mavx2",
+    "valgrind": "Memcheck 3.22.0",
+    "scalar_cases": 45,
+    "avx2_cases": 45,
+    "errors": 0,
+    "positive_control_exit": 99,
+    "positive_control_errors": 1
+  },
+  "clang": {
+    "compiler": "Clang 18.1.3",
+    "objdump": "GNU objdump 2.42",
+    "flags": "-O3 -DNDEBUG; AVX2 -mavx2",
+    "valgrind": "Memcheck 3.22.0",
+    "scalar_cases": 45,
+    "avx2_cases": 45,
+    "errors": 0,
+    "positive_control_exit": 99,
+    "positive_control_errors": 1
+  },
+  "dudect": {
+    "groups_per_compiler": 90,
+    "measurements_per_group": 20000,
+    "positive_controls_detected_at": 11000,
+    "gcc_max_abs_t": 2.91,
+    "clang_max_abs_t": 2.92,
+    "groups_crossing_threshold": 0
+  },
+  "assembly": {
+    "inspection_tool": "GNU objdump 2.42; disassembly reviewed for scalar and AVX2 shared objects under -O3 -DNDEBUG; AVX2 built with -mavx2",
+    "div_idiv_found": false,
+    "instruction_occurrences_in_retained_disassemblies": {
+      "gcc_scalar": {
+        "div": 0,
+        "idiv": 0
+      },
+      "gcc_avx2": {
+        "div": 0,
+        "idiv": 0,
+        "vpsllv": 106,
+        "vpsrlv": 106
+      },
+      "clang_scalar": {
+        "div": 0,
+        "idiv": 0
+      },
+      "clang_avx2": {
+        "div": 0,
+        "idiv": 0,
+        "vpsllv": 462,
+        "vpsrlv": 462
+      }
+    },
+    "inspected_binary_hashes_sha256": {
+      "gcc_scalar": "37c42eee681e1135a4b5ee1927fd83e62d58e305c7d965f90188ca83261aea39",
+      "gcc_avx2": "654e8a32d788c4a7558eb662ef29fcef15dcfa1877150aa2f2eb1c3573e75f31",
+      "clang_scalar": "25ffb740b121cccdb39cb9d98b8848c4e5cfd07973256c7db558588181ad8860",
+      "clang_avx2": "ee4f7654e297b0de347ef4b0dc4a8ad225aa281b1b1dbf72be8a2385b2b89f23"
+    },
+    "build_ids": {
+      "gcc_scalar": "25dbb10ec0391835e30dfd588d95c19910f79907",
+      "gcc_avx2": "009cf912ecb148f5b1d891ffb289d66d97ccf249",
+      "clang_scalar": "e87b29f45cdd5d8a1671276963f99948e0413732",
+      "clang_avx2": "2153fda77ed0bee364f47a4a6d3e0a910f1bea73"
+    },
+    "reproduction": "objdump -d -Mintel <shared-library>; inspect variable rotations, integer divide/remainder, control flow and indexed memory operations"
+  },
+  "limitation": "Finite taint, timing and assembly checks are limited to tested compiler versions, CPU and public-length matrix; they do not prove universal constant-time behavior.",
+  "hardware": "AMD Ryzen 7 7730U with Radeon Graphics; Ubuntu 24.04 WSL2 x86_64; Linux kernel 5.15.167.4",
+  "run_date_utc": "2026-12-18",
+  "positive_controls": {
+    "intentional_secret_dependent_branch": {
+      "gcc_scalar": {
+        "measurements": 11000,
+        "max_abs_t": 80.4,
+        "valgrind_exit": 99,
+        "valgrind_errors": 1
+      },
+      "gcc_avx2": {
+        "measurements": 11000,
+        "max_abs_t": 164.47,
+        "valgrind_exit": 99,
+        "valgrind_errors": 1
+      },
+      "clang_scalar": {
+        "measurements": 11000,
+        "max_abs_t": 101.26,
+        "valgrind_exit": 99,
+        "valgrind_errors": 1
+      },
+      "clang_avx2": {
+        "measurements": 11000,
+        "max_abs_t": 331.03,
+        "valgrind_exit": 99,
+        "valgrind_errors": 1
+      }
+    }
+  }
+}

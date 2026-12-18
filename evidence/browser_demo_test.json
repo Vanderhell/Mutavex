@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "browser": "Microsoft Edge headless",
+  "frozen_vector_comparisons": 5,
+  "tested_controls": 12,
+  "local_requests": [
+    "/",
+    "/style.css",
+    "/mutavex.js",
+    "/app.js",
+    "/mutavex.wasm"
+  ],
+  "remote_requests": []
+}

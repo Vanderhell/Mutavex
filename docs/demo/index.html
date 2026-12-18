@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local browser demonstration of the experimental Mutavex keyed derivation primitive.">
+  <link rel="icon" href="data:,">
+  <title>Mutavex Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">LOCAL WASM DEMONSTRATION</p>
+      <h1>Mutavex Playground</h1>
+      <p>Explore deterministic, variable-length derivation using the production scalar C implementation compiled to WebAssembly.</p>
+    </header>
+    <section class="panel" aria-labelledby="derive-heading">
+      <h2 id="derive-heading">Derive output</h2>
+      <div class="row">
+        <label for="profile">Key profile</label>
+        <select id="profile"><option value="16">128-bit · 16 bytes</option><option value="32">256-bit · 32 bytes</option><option value="64">512-bit · 64 bytes</option><option value="128">1024-bit · 128 bytes</option><option value="256">2048-bit · 256 bytes</option></select>
+      </div>
+      <div class="row buttons"><button id="example" type="button">Load example key</button><button id="random" type="button">Generate random key</button></div>
+      <label for="key">Key (hexadecimal)</label>
+      <textarea id="key" rows="3" spellcheck="false" autocomplete="off" placeholder="Enter exactly the selected number of bytes"></textarea>
+      <div class="row">
+        <label for="context-format">Context format</label>
+        <select id="context-format"><option value="utf8">UTF-8 text</option><option value="hex">Hexadecimal bytes</option></select>
+      </div>
+      <label for="context">Binary context</label>
+      <textarea id="context" rows="3" spellcheck="false" autocomplete="off" placeholder="Context is optional; hexadecimal mode accepts even-length hex"></textarea>
+      <div class="row">
+        <label for="output-length">Output bytes</label>
+        <input id="output-length" type="number" min="0" max="4096" value="32">
+      </div>
+      <div class="row buttons"><button id="derive" class="primary" type="button" disabled>Derive</button><button id="copy" type="button" disabled>Copy output</button><button id="reset" type="button">Reset</button></div>
+      <p id="status" role="status" aria-live="polite">Loading WebAssembly module…</p>
+      <label for="output">Derived output (hex)</label>
+      <textarea id="output" rows="5" readonly spellcheck="false"></textarea>
+    </section>
+    <section class="panel" aria-labelledby="details-heading">
+      <h2 id="details-heading">Run details</h2>
+      <dl class="facts"><div><dt>Derivation latency</dt><dd id="latency">—</dd></div><div><dt>State size</dt><dd id="state-size">—</dd></div><div><dt>Permutation stages</dt><dd id="stages">—</dd></div><div><dt>Output blocks</dt><dd id="blocks">—</dd></div></dl>
+      <div class="row buttons"><button id="repeat" type="button" disabled>Verify deterministic repetition</button><button id="flip" type="button" disabled>Compare after one-bit key change</button></div>
+      <p id="comparison" role="status" aria-live="polite"></p>
+    </section>
+    <aside class="notice"><strong>Experimental security status.</strong> Mutavex has not been established as cryptographically secure and is not recommended as a replacement for standardized primitives. This demonstration runs locally in your browser; entered keys are not transmitted or stored. Avoid entering real secrets in a research demo.</aside>
+    <footer>All derivation runs locally. No network request is made by this page after its assets load.</footer>
+  </main>
+  <script src="mutavex.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

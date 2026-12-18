@@ -3,125 +3,370 @@
     "Release-candidate compiler, native analysis, and optional formal verification results are retained here.",
     "Current registered tests and actual pass/fail counts are recorded by configuration.",
     "The release regression includes default API/vector checks, native mathematical analyses, and optional solver-backed checks.",
-    "CLAASP/Sage concrete cross-checks cover 64 cell and 64 pair cases against the independent reference and native adapter."
-  ],
-  "optional_formal_tests": {
-    "configuration": "GCC Release with isolated solver dependencies",
-    "failed": 0,
-    "passed": 2,
-    "registered": 2
-  },
-  "optional_native_analysis_tests": {
-    "configuration": "GCC Release; all analysis test sources and inputs unchanged after their successful runs",
-    "failed": 0,
-    "passed": 5,
-    "registered": 5
-  },
-  "results": [
-    {
-      "build_exit": 0,
-      "compiler": "GCC 13.3.0",
-      "configuration": "Release",
-      "ctest_exit": 0,
-      "failed": 0,
-      "passed": 4,
-      "platform": "Ubuntu 24.04 via WSL2 x86_64",
-      "sanitizers": false
-    },
-    {
-      "build_exit": 0,
-      "compiler": "Clang 18.1.3",
-      "configuration": "Release",
-      "ctest_exit": 0,
-      "failed": 0,
-      "passed": 4,
-      "platform": "Ubuntu 24.04 via WSL2 x86_64",
-      "sanitizers": false
-    },
-    {
-      "build_exit": 0,
-      "compiler": "MSVC 19.52.37032",
-      "configuration": "Release",
-      "ctest_exit": 0,
-      "failed": 0,
-      "passed": 4,
-      "platform": "Windows x64",
-      "sanitizers": false
-    },
-    {
-      "build_exit": 0,
-      "compiler": "GCC 13.3.0",
-      "configuration": "Debug",
-      "ctest_exit": 0,
-      "failed": 0,
-      "passed": 4,
-      "platform": "Ubuntu 24.04 via WSL2 x86_64",
-      "sanitizers": "ASan+UBSan"
-    },
-    {
-      "build_exit": 0,
-      "compiler": "Clang 18.1.3",
-      "configuration": "Debug",
-      "ctest_exit": 0,
-      "failed": 0,
-      "passed": 4,
-      "platform": "Ubuntu 24.04 via WSL2 x86_64",
-      "sanitizers": "ASan+UBSan"
-    }
+    "CLAASP/Sage concrete cross-checks cover 64 cell and 64 pair cases against the independent reference and native adapter.",
+    "New closure results are recorded separately under current_research_and_usability_closure; historical compiler matrices are preserved under historical_prior_release_candidate.",
+    "The current full GCC Release suite first ran before refreshing the updated evidence manifest: 10 of 11 passed and the sole failure was test_evidence_integrity due to stale hashes. After regenerating the manifest, test_evidence_integrity passed separately; all 11 unique tests therefore have passing executions, but one final all-tests-in-one-invocation suite was not repeated."
   ],
   "scope": "Mutavex 0.1.0 release candidate",
-  "test_inventory": [
-    "test_derivation",
-    "test_reference",
-    "test_public_api",
-    "test_reference_avx2"
-  ],
-  "tests_per_configuration": 4,
-  "corrected_repository_root_validation": {
-    "date": "2026-12-17",
-    "source": "repository root; clean single-commit tree",
+  "historical_prior_release_candidate": {
     "results": [
       {
+        "build_exit": 0,
         "compiler": "GCC 13.3.0",
-        "platform": "Ubuntu 24.04 WSL2 x86_64",
-        "configuration": "Release; AVX2, native mathematical analyses, examples enabled",
-        "registered": 10,
-        "passed": 10,
-        "failed": 0,
-        "build_exit": 0,
+        "configuration": "Release",
         "ctest_exit": 0,
-        "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DMUTAVEX_BUILD_AVX2=ON -DMUTAVEX_BUILD_MATHEMATICAL_VERIFICATION=ON -DMUTAVEX_BUILD_EXAMPLES=ON; cmake --build build --config Release -j2; ctest --test-dir build -C Release --output-on-failure"
+        "failed": 0,
+        "passed": 4,
+        "platform": "Ubuntu 24.04 via WSL2 x86_64",
+        "sanitizers": false
       },
       {
+        "build_exit": 0,
         "compiler": "Clang 18.1.3",
-        "platform": "Ubuntu 24.04 WSL2 x86_64",
-        "configuration": "Release; default scalar suite",
-        "registered": 4,
-        "passed": 4,
+        "configuration": "Release",
+        "ctest_exit": 0,
         "failed": 0,
-        "build_exit": 0,
-        "ctest_exit": 0
+        "passed": 4,
+        "platform": "Ubuntu 24.04 via WSL2 x86_64",
+        "sanitizers": false
       },
       {
-        "compiler": "MSVC 19.42.34444.0",
-        "platform": "Windows x64",
-        "configuration": "Release; default scalar suite",
-        "registered": 4,
-        "passed": 4,
-        "failed": 0,
         "build_exit": 0,
-        "ctest_exit": 0
+        "compiler": "MSVC 19.52.37032",
+        "configuration": "Release",
+        "ctest_exit": 0,
+        "failed": 0,
+        "passed": 4,
+        "platform": "Windows x64",
+        "sanitizers": false
+      },
+      {
+        "build_exit": 0,
+        "compiler": "GCC 13.3.0",
+        "configuration": "Debug",
+        "ctest_exit": 0,
+        "failed": 0,
+        "passed": 4,
+        "platform": "Ubuntu 24.04 via WSL2 x86_64",
+        "sanitizers": "ASan+UBSan"
+      },
+      {
+        "build_exit": 0,
+        "compiler": "Clang 18.1.3",
+        "configuration": "Debug",
+        "ctest_exit": 0,
+        "failed": 0,
+        "passed": 4,
+        "platform": "Ubuntu 24.04 via WSL2 x86_64",
+        "sanitizers": "ASan+UBSan"
       }
     ],
-    "installation_and_consumer": "PASS; installed scalar and AVX2 targets; separately configured, built, and ran an independent C consumer using find_package(Mutavex CONFIG REQUIRED)",
-    "compressed_controller_fixture": {
-      "original_bytes": 28960235,
-      "gzip_bytes": 6019789,
-      "original_sha256": "29ab07604550e2b5032a1b814a07bcd0164f1a60b42415b1d80c8821d13fbae9",
-      "decompressed_sha256": "29ab07604550e2b5032a1b814a07bcd0164f1a60b42415b1d80c8821d13fbae9",
-      "status": "byte-identical"
+    "test_inventory": [
+      "test_derivation",
+      "test_reference",
+      "test_public_api",
+      "test_reference_avx2"
+    ],
+    "tests_per_configuration": 4,
+    "corrected_repository_root_validation": {
+      "date": "2026-12-17",
+      "source": "repository root; clean single-commit tree",
+      "results": [
+        {
+          "compiler": "GCC 13.3.0",
+          "platform": "Ubuntu 24.04 WSL2 x86_64",
+          "configuration": "Release; AVX2, native mathematical analyses, examples enabled",
+          "registered": 10,
+          "passed": 10,
+          "failed": 0,
+          "build_exit": 0,
+          "ctest_exit": 0,
+          "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DMUTAVEX_BUILD_AVX2=ON -DMUTAVEX_BUILD_MATHEMATICAL_VERIFICATION=ON -DMUTAVEX_BUILD_EXAMPLES=ON; cmake --build build --config Release -j2; ctest --test-dir build -C Release --output-on-failure"
+        },
+        {
+          "compiler": "Clang 18.1.3",
+          "platform": "Ubuntu 24.04 WSL2 x86_64",
+          "configuration": "Release; default scalar suite",
+          "registered": 4,
+          "passed": 4,
+          "failed": 0,
+          "build_exit": 0,
+          "ctest_exit": 0
+        },
+        {
+          "compiler": "MSVC 19.42.34444.0",
+          "platform": "Windows x64",
+          "configuration": "Release; default scalar suite",
+          "registered": 4,
+          "passed": 4,
+          "failed": 0,
+          "build_exit": 0,
+          "ctest_exit": 0
+        }
+      ],
+      "installation_and_consumer": "PASS; installed scalar and AVX2 targets; separately configured, built, and ran an independent C consumer using find_package(Mutavex CONFIG REQUIRED)",
+      "compressed_controller_fixture": {
+        "original_bytes": 28960235,
+        "gzip_bytes": 6019789,
+        "original_sha256": "29ab07604550e2b5032a1b814a07bcd0164f1a60b42415b1d80c8821d13fbae9",
+        "decompressed_sha256": "29ab07604550e2b5032a1b814a07bcd0164f1a60b42415b1d80c8821d13fbae9",
+        "status": "byte-identical"
+      },
+      "manifest_test": "PASS; all 50 source files excluding the manifest were checked by test_evidence_integrity in GCC, Clang, and MSVC Release builds",
+      "current_root_sanitizers": "NOT RUN; existing sanitizer evidence above is from the prior clean release candidate and is not represented as a run of this corrected root"
     },
-    "manifest_test": "PASS; all 50 source files excluding the manifest were checked by test_evidence_integrity in GCC, Clang, and MSVC Release builds",
-    "current_root_sanitizers": "NOT RUN; existing sanitizer evidence above is from the prior clean release candidate and is not represented as a run of this corrected root"
+    "optional_formal_tests": {
+      "configuration": "GCC Release with isolated solver dependencies",
+      "failed": 0,
+      "passed": 2,
+      "registered": 2
+    },
+    "optional_native_analysis_tests": {
+      "configuration": "GCC Release; all analysis test sources and inputs unchanged after their successful runs",
+      "failed": 0,
+      "passed": 5,
+      "registered": 5
+    }
+  },
+  "current_research_and_usability_closure": {
+    "date": "2026-12-18",
+    "compiler": "GCC 13.3.0 Release; Clang 18.1.3 ASan+UBSan",
+    "platform": "Ubuntu 24.04 WSL2 x86_64",
+    "registered_test_inventory": [
+      "test_derivation",
+      "test_reference",
+      "test_public_api",
+      "test_evidence_integrity",
+      "test_reference_avx2",
+      "test_reduced_stage_analysis",
+      "test_differential_properties",
+      "test_linear_correlations",
+      "test_integral_properties",
+      "test_related_keys",
+      "test_state_reconstruction"
+    ],
+    "gcc_release_full_suite": {
+      "build_exit": 0,
+      "registered": 11,
+      "passed": 10,
+      "failed": 1,
+      "ctest_exit": 1,
+      "failure": "test_evidence_integrity ran before the manifest was refreshed after the evidence/documentation update",
+      "remaining_tests_completed": true
+    },
+    "gcc_release_integrity_rerun": {
+      "command": "ctest --test-dir build -R test_evidence_integrity --output-on-failure -C Release",
+      "registered": 1,
+      "passed": 1,
+      "failed": 0,
+      "exit": 0
+    },
+    "unique_gcc_release_test_results": {
+      "registered": 11,
+      "passed": 11,
+      "failed": 0,
+      "execution": "10 pass results from full-suite run plus successful rerun of the only failed integrity test; a final single-invocation complete suite was not rerun to avoid repeating the completed multi-minute research campaigns"
+    },
+    "gcc_asan_ubsan": {
+      "compiler": "GCC 13.3.0",
+      "configuration": "Release; ASan+UBSan; scalar and AVX2 host support verified",
+      "registered": 2,
+      "tests": [
+        "test_derivation",
+        "test_reduced_stage_analysis"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "exit": 0,
+      "reduced_stage_seconds": 137.19,
+      "additional_regression": {
+        "registered": 4,
+        "first_invocation_passed": 3,
+        "first_invocation_failed": 1,
+        "initial_failure": "test_reference_avx2 library target was not built in the isolated sanitizer tree",
+        "resolution": "built mutavex_avx2 target",
+        "rerun_failed_test_passed": 1,
+        "unique_tests_passed": 4,
+        "final_exit_for_failed_test_rerun": 0
+      }
+    },
+    "clang_asan_ubsan": {
+      "compiler": "Clang 18.1.3",
+      "configuration": "Release; ASan+UBSan; scalar and AVX2 host support verified",
+      "registered": 2,
+      "tests": [
+        "test_derivation",
+        "test_reduced_stage_analysis"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "exit": 0,
+      "reduced_stage_seconds": 135.46,
+      "additional_regression": {
+        "registered": 4,
+        "passed": 4,
+        "failed": 0,
+        "exit": 0,
+        "tests": [
+          "test_derivation",
+          "test_reference",
+          "test_public_api",
+          "test_reference_avx2"
+        ]
+      }
+    },
+    "browser_demo": {
+      "browser": "Microsoft Edge headless",
+      "frozen_vector_comparisons": 5,
+      "interface_controls": 12,
+      "remote_requests": 0,
+      "exit": 0
+    },
+    "notes": [
+      "The source manifest was refreshed and verified after these checks.",
+      "No production mathematics, production source, or public header was changed.",
+      "MSVC was unavailable in the current environment; previous MSVC Release evidence remains historical and applicable to unchanged production interfaces, not a new run of this closure."
+    ],
+    "reduced_stage_final_reference_check": {
+      "compiler": "GCC 13.3.0 Release",
+      "test": "test_reduced_stage_analysis",
+      "registered": 1,
+      "passed": 1,
+      "failed": 0,
+      "exit": 0,
+      "elapsed_seconds": 89.7,
+      "sat_witnesses_checked_against": "production C cell and independent Python cell reference",
+      "pair_queries": 208,
+      "sat": 179,
+      "unknown": 29
+    },
+    "clang_release_build": {
+      "compiler": "Clang 18.1.3",
+      "configuration": "Release; AVX2, mathematical analysis, scalar/AVX2 and fixed/flexible benchmark targets",
+      "build_exit": 0,
+      "complete_CTest_suite": "NOT_RUN in this closure; prior four-test Clang Release suite remains separately recorded"
+    },
+    "integrity_after_evidence_refresh": {
+      "manifest_file_count": 75,
+      "status": "PASS after latest evidence/documentation edits; targeted test rerun recorded after final manifest below"
+    },
+    "sanitizer_unique_test_coverage": {
+      "GCC ASan+UBSan": [
+        "test_derivation",
+        "test_reference",
+        "test_public_api",
+        "test_reference_avx2",
+        "test_reduced_stage_analysis"
+      ],
+      "Clang ASan+UBSan": [
+        "test_derivation",
+        "test_reference",
+        "test_public_api",
+        "test_reference_avx2",
+        "test_reduced_stage_analysis"
+      ],
+      "all_unique_tests_passed": true
+    }
+  },
+  "final_engineering_closure_2026_12_18": {
+    "scope": "Outstanding bounded multi-stage analysis, dependency reproducibility, and final release checks; production mathematics unchanged",
+    "test_inventory": [
+      "test_derivation",
+      "test_reference",
+      "test_public_api",
+      "test_evidence_integrity",
+      "test_reference_avx2",
+      "test_reduced_stage_analysis",
+      "test_multistage_analysis",
+      "test_differential_properties",
+      "test_linear_correlations",
+      "test_integral_properties",
+      "test_related_keys",
+      "test_state_reconstruction"
+    ],
+    "gcc_release_complete_suite": {
+      "compiler": "GCC 13.3.0",
+      "platform": "Ubuntu 24.04 WSL2 x86_64",
+      "build": "Release; AVX2 and mathematical verification enabled; optional dudect harness build enabled",
+      "registered": 12,
+      "passed": 12,
+      "failed": 0,
+      "ctest_exit": 0,
+      "elapsed_seconds": 370.48
+    },
+    "msvc_release_complete_suite": {
+      "compiler": "MSVC 19.52.37032.0",
+      "platform": "Windows x64; Windows SDK 10.0.28000.0",
+      "build": "Release; AVX2 and mathematical verification enabled",
+      "registered": 12,
+      "passed": 12,
+      "failed": 0,
+      "ctest_exit": 0,
+      "elapsed_seconds": 247.2,
+      "z3_solver": "5.5.0 installed in an ignored build-directory virtual environment"
+    },
+    "sanitizer_targeted_regression": {
+      "purpose": "instrumented actual production stage adapter plus native derivation smoke regression",
+      "gcc": {
+        "compiler": "GCC 13.3.0",
+        "configuration": "Debug ASan+UBSan",
+        "tests": [
+          "test_derivation",
+          "test_multistage_analysis"
+        ],
+        "passed": 2,
+        "failed": 0,
+        "exit": 0,
+        "analysis_seconds": 45.99
+      },
+      "clang": {
+        "compiler": "Clang 18.1.3",
+        "configuration": "Debug ASan+UBSan",
+        "tests": [
+          "test_derivation",
+          "test_multistage_analysis"
+        ],
+        "passed": 2,
+        "failed": 0,
+        "exit": 0,
+        "analysis_seconds": 46.31
+      }
+    },
+    "bounded_multistage_analysis": {
+      "width4_campaigns": 208,
+      "width8_checkpoint_campaigns": 60,
+      "exact_differential_comparisons": 136192,
+      "exact_restricted_walsh_coefficients": 335872,
+      "two_stage_solver_queries": 60,
+      "two_stage_solver_statuses": {
+        "unknown": 60
+      },
+      "reachability_solver_queries": 7,
+      "reachability_statuses": {
+        "unknown": 7
+      },
+      "evidence": [
+        "evidence/multistage_differential_linear.json.gz",
+        "evidence/restricted_reachability.json"
+      ]
+    },
+    "dudect_dependency": {
+      "status": "PASS; optional scalar and AVX2 harness targets both built",
+      "revision": "dc269651fb2567e46755cfb2a13d3875592968b5",
+      "resolution": "CMake FetchContent pin; no absolute include path required; local exact-source override remains supported",
+      "timing_campaign_repeated": false
+    },
+    "install_consumer": {
+      "status": "PASS",
+      "configuration": "GCC Release install to isolated prefix; independent CMake consumer used find_package(Mutavex CONFIG REQUIRED), linked Mutavex::mutavex, and ran successfully"
+    },
+    "playground": {
+      "status": "existing browser/native equivalence evidence remains applicable; production and demo files unchanged in this closure",
+      "evidence": "evidence/browser_demo_test.json"
+    },
+    "manifest": {
+      "file_count_excluding_manifest": 78,
+      "refreshed_after_this_summary": true
+    }
   }
 }

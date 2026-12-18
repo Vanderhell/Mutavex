@@ -1,0 +1,109 @@
+{
+  "model": "exact 32-bit Z3 model of key injection, INIT, binary context block absorption, final padding, DATA when context length is 32, FINAL, and target counter-injection relation",
+  "target": "candidate valid context-bound state equals fixed valid state XOR J(1)",
+  "budgets": {
+    "timeout_ms_per_query": 250,
+    "profiles": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "context_variable_domains": [
+      "one context byte",
+      "one context word at the largest profile"
+    ],
+    "additional_key_domain": "one key byte at the smallest profile"
+  },
+  "results": [
+    {
+      "profile_key_bytes": 16,
+      "state_words": 16,
+      "context_len": 1,
+      "relation": "context_byte_counter_translation_one",
+      "symbolic_domain_bits": 8,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 290.13144900000043,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    },
+    {
+      "profile_key_bytes": 32,
+      "state_words": 16,
+      "context_len": 1,
+      "relation": "context_byte_counter_translation_one",
+      "symbolic_domain_bits": 8,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 308.2106779999947,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    },
+    {
+      "profile_key_bytes": 64,
+      "state_words": 32,
+      "context_len": 1,
+      "relation": "context_byte_counter_translation_one",
+      "symbolic_domain_bits": 8,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 306.12425099999996,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    },
+    {
+      "profile_key_bytes": 128,
+      "state_words": 64,
+      "context_len": 1,
+      "relation": "context_byte_counter_translation_one",
+      "symbolic_domain_bits": 8,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 261.557683999996,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    },
+    {
+      "profile_key_bytes": 256,
+      "state_words": 128,
+      "context_len": 1,
+      "relation": "context_byte_counter_translation_one",
+      "symbolic_domain_bits": 8,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 304.39592499999435,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    },
+    {
+      "profile_key_bytes": 256,
+      "state_words": 128,
+      "context_len": 32,
+      "relation": "context_word_counter_translation_one",
+      "symbolic_domain_bits": 32,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 304.0141190000014,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    },
+    {
+      "profile_key_bytes": 16,
+      "state_words": 16,
+      "context_len": 1,
+      "relation": "key_byte_counter_translation_one",
+      "symbolic_domain_bits": 8,
+      "target_counter": 1,
+      "timeout_ms": 250,
+      "elapsed_ms": 300.1629890000004,
+      "status": "unknown",
+      "interpretation": "restricted input-domain result; not an unrestricted reachability proof"
+    }
+  ],
+  "status_counts": {
+    "unknown": 7
+  },
+  "limitations": "SAT witnesses are checked by production C and the Python reference. UNSAT applies only to the listed restricted key/context domain. UNKNOWN is inconclusive; these queries do not establish unrestricted reachability or security."
+}

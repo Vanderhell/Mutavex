@@ -45,5 +45,27 @@
       "32": 2.101,
       "64": 2.143
     }
+  },
+  "current_project_built_reruns": {
+    "hardware": "AMD Ryzen 7 7730U with Radeon Graphics",
+    "os": "Ubuntu 24.04 under WSL2; Linux kernel 5.15.167.4",
+    "compiler": "GCC 13.3.0",
+    "configuration": "Release, -O3 -DNDEBUG; AVX2 adapter -mavx2",
+    "run_file_timestamps_utc": {
+      "fixed": "2026-12-18T10:00:56Z",
+      "flexible": "2026-12-18T10:01:03Z"
+    },
+    "rows": {
+      "fixed": 3360,
+      "flexible": 13720
+    },
+    "baseline": "sequential public API derivations with identical key/context/output lengths",
+    "source_revision": "96047feaa2d5f259acf8222e505d32ea73e1eb95 (working tree at execution)",
+    "verification_adapter_sha256": "4f57e9d9edc3617d19666a13275af4a2a661e5ac714e372d6b202bea83edbf01",
+    "benchmark_sources_sha256": {
+      "benchmarks/benchmark_parallel_fixed.c": "46fa9bdc25e682898fc6d55fd2f96aa7504a1c222a0a426358ad582755e9dc8c",
+      "benchmarks/benchmark_parallel_flexible.c": "12374c9b61a77bc1d3970e192e2a05f81b4a8537adc8ca436e47554a48164705"
+    },
+    "production_source_sha256": "db4f4421deb902b66ae4ab9cef077ae185b6ce39f5e96356dd32c12549b165ed"
   }
 }

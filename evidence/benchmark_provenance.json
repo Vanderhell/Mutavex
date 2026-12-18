@@ -1,0 +1,29 @@
+{
+  "single_derivation": {
+    "hardware": "AMD Ryzen 7 7730U with Radeon Graphics",
+    "os": "Ubuntu 24.04 under WSL2; Linux kernel 5.15.167.4",
+    "compiler": "GCC 13.3.0",
+    "configuration": "Release, -O3 -DNDEBUG -fstack-usage; AVX2 backend -mavx2",
+    "shake": "OpenSSL 3.0.13 EVP SHAKE256; framing MUTAVEX-BENCH-V1 || LE32(key_len) || key || LE32(context_len) || context; per-derivation EVP reset/init/absorb/final",
+    "method": "monotonic clock; warm-up; 7 repetitions per key/context/output/backend; CSV stores per-sample timing",
+    "source_revision": "96047feaa2d5f259acf8222e505d32ea73e1eb95; working tree modified; production source and header unchanged",
+    "measurement_date_utc": "2026-12-18",
+    "source_hashes": {
+      "src/mutavex.c": "db4f4421deb902b66ae4ab9cef077ae185b6ce39f5e96356dd32c12549b165ed",
+      "include/mutavex.h": "1d469c62e795516c7d6099d0a563e30e34fed826ab07e0bb1fcf41c8d394e9c4",
+      "benchmarks/benchmark_derivation.c": "8b0cb6fb3b47467de5f4df4b4f3b678048d98d824e70e924c365e6bfe35aeae4"
+    },
+    "groups_per_implementation": 80,
+    "timed_samples_per_mutavex_backend": 560,
+    "timed_samples_per_shake_file": 560,
+    "rows_per_csv": 1120
+  },
+  "parallel_experiments": {
+    "hardware": "current reruns on AMD Ryzen 7 7730U; recovered historic measurements did not record CPU and remain separately marked as provenance incomplete",
+    "compiler": "GCC 13.3.0",
+    "configuration": "Release, -O3 -DNDEBUG; AVX2 adapter -mavx2",
+    "method": "existing fixed and flexible test-only derivation benchmarks; output equality checked against sequential public API",
+    "source_revision": "96047feaa2d5f259acf8222e505d32ea73e1eb95 plus verification-only adapters; production source/header unchanged",
+    "measurement_date_utc": "2026-12-18"
+  }
+}

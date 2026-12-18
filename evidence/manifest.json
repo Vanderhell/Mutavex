@@ -2,8 +2,8 @@
   "format": "Mutavex source manifest 1",
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
-  "file_count_excluding_manifest": 50,
-  "source_fingerprint_sha256": "f8537ffad7939780c9b2d9b69d281f9c210f1c63d596bb4fa7e35c1fe157634c",
+  "file_count_excluding_manifest": 78,
+  "source_fingerprint_sha256": "8fcb383ab0ea9af6adae8b1391bc1a6421db2d552f81197316577970366f2a01",
   "files": [
     {
       "path": ".gitattributes",
@@ -22,8 +22,8 @@
     },
     {
       "path": "CMakeLists.txt",
-      "bytes": 9815,
-      "sha256": "8e4cebc2ae63b636a4da2748bec09b92b0482672a7a33e0b0c0473b906cb9afc"
+      "bytes": 16465,
+      "sha256": "6bdf6c4a67a62f8fa3606b9749ebd13a625d233284188b87d50b94ef2ac52808"
     },
     {
       "path": "LICENSE",
@@ -32,8 +32,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5649,
-      "sha256": "3d70f4e635c01dd8aad1eda32f199e5b503a5667503078482e230137feeec04b"
+      "bytes": 6883,
+      "sha256": "7c16a6b44539fdc34492e07f1e75d52a5c2f6f5b67922a7d17d7b01397a8d721"
     },
     {
       "path": "SECURITY.md",
@@ -42,13 +42,23 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 1832,
-      "sha256": "2ba807287a7024db1c625e22937dc329403c85cf62e6a92ec5702ae5755ded10"
+      "bytes": 2860,
+      "sha256": "46ae54d1d0c2ac497a44f7a6e7a0171df751b733bae12d18b3fbcccf20428dc4"
     },
     {
       "path": "benchmarks/benchmark_derivation.c",
-      "bytes": 919,
-      "sha256": "c03d24f7753bdfd678f7d746bfaa0e52ad306048a2cf73c4cffdf998f14cf029"
+      "bytes": 4849,
+      "sha256": "8b0cb6fb3b47467de5f4df4b4f3b678048d98d824e70e924c365e6bfe35aeae4"
+    },
+    {
+      "path": "benchmarks/benchmark_parallel_fixed.c",
+      "bytes": 8838,
+      "sha256": "46fa9bdc25e682898fc6d55fd2f96aa7504a1c222a0a426358ad582755e9dc8c"
+    },
+    {
+      "path": "benchmarks/benchmark_parallel_flexible.c",
+      "bytes": 12700,
+      "sha256": "12374c9b61a77bc1d3970e192e2a05f81b4a8537adc8ca436e47554a48164705"
     },
     {
       "path": "docs/MATHEMATICAL_SPECIFICATION.md",
@@ -57,18 +67,58 @@
     },
     {
       "path": "docs/PERFORMANCE.md",
-      "bytes": 2017,
-      "sha256": "91a16fc125714260caa876edcabd907961f77942b35f0868bf5071e40048ae29"
+      "bytes": 5050,
+      "sha256": "cb5e12f756adae257e133a31a7ba009fb0ea85fca4a411c56234c5668caf978a"
     },
     {
       "path": "docs/SECURITY_ANALYSIS.md",
-      "bytes": 2524,
-      "sha256": "5082a469a0568cd16a733c5896a0b387e6a558816ebb0031a363664c9990fc05"
+      "bytes": 11815,
+      "sha256": "64d7cc2ac186a43c0da5055acb59a0f31a7585582b43d8b065997fb81785e8a3"
     },
     {
       "path": "docs/VERIFICATION.md",
-      "bytes": 3327,
-      "sha256": "2bb4704b9723b4e9566afb0c7bbf671544a55df1bf2c5857801fb44173967b1e"
+      "bytes": 6698,
+      "sha256": "9ab125b8bc0fa167817748beea157cc6b3d63539977654c06559f763cd37fdb4"
+    },
+    {
+      "path": "docs/demo/app.js",
+      "bytes": 5045,
+      "sha256": "7c06244c0306a6476d268a4059e3a87b2ae75401914c7a222b9ce29d3fd3256b"
+    },
+    {
+      "path": "docs/demo/index.html",
+      "bytes": 3760,
+      "sha256": "558829021d4b0f903b8d8c62049e974dc6cd21110495d829662ed1e56de2e5c4"
+    },
+    {
+      "path": "docs/demo/mutavex.js",
+      "bytes": 12393,
+      "sha256": "34e488833e1bd262a4cbaf08422d95bcbbabe1912aa569399863ebb005b54ea6"
+    },
+    {
+      "path": "docs/demo/mutavex.wasm",
+      "bytes": 12595,
+      "sha256": "a95a05ffc62b8dc7877066b23a913b8fcd771c9e847f83231479d5af01f35600"
+    },
+    {
+      "path": "docs/demo/style.css",
+      "bytes": 2107,
+      "sha256": "320888cdbed2a1b55c4e1e9209d50df7db37277daca465653e88ecd0d3382e8a"
+    },
+    {
+      "path": "docs/demo/wasm_api.c",
+      "bytes": 410,
+      "sha256": "89a3a11bd4f2e8dfe37ec4d39e70a1f13c3f127dca8896f92e011c5327f4896a"
+    },
+    {
+      "path": "evidence/benchmark_provenance.json",
+      "bytes": 1827,
+      "sha256": "2f38ea470d5d168bf2c29f80594e28d3c61e9a43c27434dc0a634ec077be27af"
+    },
+    {
+      "path": "evidence/browser_demo_test.json",
+      "bytes": 269,
+      "sha256": "66ec6e8453d0c8c58743c125cec0fe62cba771c9dd94062d103a859e79198a80"
     },
     {
       "path": "evidence/claasp_sage_verification.json",
@@ -84,6 +134,16 @@
       "path": "evidence/differential_properties.json",
       "bytes": 176,
       "sha256": "200ca1aac12bd814c2d6abbd76a4fc7c45ef985e0b28e7fb884e24a8a5ef1548"
+    },
+    {
+      "path": "evidence/dudect_raw.txt.gz",
+      "bytes": 32507,
+      "sha256": "ae25e7900233dab068deb5427e64232e20629386855e1237163f4d81d2e272a9"
+    },
+    {
+      "path": "evidence/dudect_timing.csv",
+      "bytes": 17393,
+      "sha256": "3aa34b9ee2cdedad719e2011cb4600e54953f1548298df0ba5a38202eeeba5b7"
     },
     {
       "path": "evidence/fixed_batch_performance.csv",
@@ -122,18 +182,38 @@
     },
     {
       "path": "evidence/memory.json",
-      "bytes": 281,
-      "sha256": "d9e0997579ddca22d4e69ee5eb610cadebb199d14fff9e88b4c79637f95a0d8b"
+      "bytes": 1003,
+      "sha256": "b17ff504f40ece6b9ffa6a01564dc3ad75ed197ab437da5a49bf11c52330c81e"
+    },
+    {
+      "path": "evidence/multistage_differential_linear.json.gz",
+      "bytes": 11886671,
+      "sha256": "4f3d731299a012c0fdeac7a0ca8dfd2695ec207f87b32d2d0c92bc730166fe98"
     },
     {
       "path": "evidence/parallel-performance-provenance.json",
-      "bytes": 1924,
-      "sha256": "d08834f0fb8f5d0d3e52ad71ab06eb0bc55801ede99346e8d19337ceb0a65730"
+      "bytes": 3055,
+      "sha256": "8e2f9416fbdc34195b489ee775380451809c49df01aea08d98c9bd6a5a933d77"
+    },
+    {
+      "path": "evidence/parallel_derivation_fixed.csv",
+      "bytes": 381911,
+      "sha256": "5b353e56775e1fca14d44fd61a3dbd3372aee81bd54cddadaa99ea55af605656"
+    },
+    {
+      "path": "evidence/parallel_derivation_flexible.csv",
+      "bytes": 1799645,
+      "sha256": "629256bd7908d9419ac4d8953402129ef9043b9166f084b275571133fc519f05"
+    },
+    {
+      "path": "evidence/parallel_derivation_summary.csv",
+      "bytes": 189513,
+      "sha256": "c4cfeb13264668ca54736a67d93a86b2845c6f3b327497163a3233f03969f581"
     },
     {
       "path": "evidence/parallel_performance.json",
-      "bytes": 382,
-      "sha256": "33a342791deefacc9253f7ecda68937292240dc3f8f75510101d127889723514"
+      "bytes": 2027,
+      "sha256": "b184766f6a23e7864efab7a2070b07ec92089daf6da9514143ebe87dde577339"
     },
     {
       "path": "evidence/production_audit.json",
@@ -141,9 +221,34 @@
       "sha256": "68596565751476bc85f0537d0dcc56a8250b4517e6c52c38c9f45079e1a2b2c7"
     },
     {
+      "path": "evidence/reduced_stage_properties.json",
+      "bytes": 233829,
+      "sha256": "614233d07161fbf8295095f4af0d2a1e3f6c3bc7ab3e184326fb85500daff754"
+    },
+    {
       "path": "evidence/related_key_analysis.json",
       "bytes": 116,
       "sha256": "b6d653d95b7ee52edc5de7774016c2905f7930f1e6a8a54edb1cb8b012d9f569"
+    },
+    {
+      "path": "evidence/restricted_reachability.json",
+      "bytes": 3692,
+      "sha256": "7a1b4b82f279bfab3ea3c566cbdd1cd2549c9df622a1c41664f58f8deac01a8c"
+    },
+    {
+      "path": "evidence/single_derivation_avx2.csv",
+      "bytes": 105580,
+      "sha256": "48e3a7866db5caa9ffcef34e74207569c52f8fc2e957d42ee88d4fd2197f995d"
+    },
+    {
+      "path": "evidence/single_derivation_scalar.csv",
+      "bytes": 106580,
+      "sha256": "1088906ea29c298102e346bd108e5065016785b837a4f61cc117e7fd50a5f179"
+    },
+    {
+      "path": "evidence/single_derivation_summary.csv",
+      "bytes": 20263,
+      "sha256": "6b65c116ff6ac4e1428db5e1284004a392c23f9eba68522c583b4bec8895d868"
     },
     {
       "path": "evidence/state_reconstruction.json",
@@ -156,9 +261,14 @@
       "sha256": "5904d0851821c843a4eb06518a4f2b7987843e2f676b15a198a61832b19cddee"
     },
     {
+      "path": "evidence/taint_analysis.json",
+      "bytes": 3354,
+      "sha256": "31285a1f5dcd4db453697c8e8b5f047f2ed3a5bfa2a60e152385138cee0d68ad"
+    },
+    {
       "path": "evidence/verification_summary.json",
-      "bytes": 4395,
-      "sha256": "271d2254b8f17ca8b7f805ccdb716903d1be91a7d6906e505822297c222e287f"
+      "bytes": 13624,
+      "sha256": "12fba7072e747bb97770e3cfe867a64d5ffa8c1607846789e71a33dea06af9fc"
     },
     {
       "path": "examples/minimal.c",
@@ -196,14 +306,29 @@
       "sha256": "ce9f6b97337953b36839edac2f8cfa47c0a2d3d3576fd92bcd9a2794dd90fa4f"
     },
     {
+      "path": "verification/ctgrind_harness.c",
+      "bytes": 1732,
+      "sha256": "c845d1595eec8a3b8f0c3634bc9983596e2910aaac577051ae1526f5619ffdb6"
+    },
+    {
+      "path": "verification/dudect_mutavex.c",
+      "bytes": 2792,
+      "sha256": "fca7794d1feb240c0c4e526d0fc800799935a8be41db1895bd1d2d172264b5f2"
+    },
+    {
       "path": "verification/integral_reference.c",
       "bytes": 1281,
       "sha256": "5c850865c4634f64451b7ff97c2d5bd521a663f0ad3996f8ba4ff671f3821243"
     },
     {
       "path": "verification/native_adapter.c",
-      "bytes": 967,
-      "sha256": "3718cdaadadb363bb9fa24adbfe8404bbc80fc3ffbedfc75e6d42c5e64ec8fd4"
+      "bytes": 6234,
+      "sha256": "0dfa2542f9bef2bcaa51f32ec7cd81e64e67b6188fd91e1dc16c77291121403b"
+    },
+    {
+      "path": "verification/parallel_derivation_adapter.c",
+      "bytes": 20297,
+      "sha256": "4f57e9d9edc3617d19666a13275af4a2a661e5ac714e372d6b202bea83edbf01"
     },
     {
       "path": "verification/prepare_evidence.py",
@@ -212,8 +337,13 @@
     },
     {
       "path": "verification/reference.py",
-      "bytes": 2404,
-      "sha256": "1116177bcb97dd8a1c98c74c3a5672f55a9c033b2e34cf2cc92c0aaaed82db9a"
+      "bytes": 3256,
+      "sha256": "c7d5ab09b8e92005c0f727ba6fec80f8e3fd96a8127e863744050cc465fd1b56"
+    },
+    {
+      "path": "verification/test_browser_demo.cjs",
+      "bytes": 7741,
+      "sha256": "de94e242dbb2da79fd008fb64a761efa6f130cc28f34d522c15677a33a1e360b"
     },
     {
       "path": "verification/test_differential_properties.c",
@@ -234,6 +364,16 @@
       "path": "verification/test_linear_correlations.c",
       "bytes": 28976,
       "sha256": "4ec72264301d0d5e3a5a4679ed8774b5e751e4346c02c17e7f49db9ec74c4a53"
+    },
+    {
+      "path": "verification/test_multistage_analysis.py",
+      "bytes": 20860,
+      "sha256": "0df9a648f2e5338c7804cbf6ae7a8380b837da687c5b0d0ae3c5b6aeab7e9931"
+    },
+    {
+      "path": "verification/test_reduced_stage_analysis.py",
+      "bytes": 16413,
+      "sha256": "61ad475cc763fda40bc2200c38aa385cc128d49de86a067de7b5cb8375c6c4ac"
     },
     {
       "path": "verification/test_related_keys.c",

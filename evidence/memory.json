@@ -1,9 +1,23 @@
 {
-  "avx2_batch_helper_frame_bytes": 4288,
+  "avx2_batch_helper_frame_bytes": 4256,
   "avx2_max_call_path_stack_bytes": 5760,
-  "avx2_text_bytes": 14592,
+  "avx2_text_bytes": 22717,
   "optimized_scalar_stack_bytes": 1384,
   "optimized_scalar_text_bytes": 6218,
   "reference_scalar_stack_bytes": 1240,
-  "reference_scalar_text_bytes": 2702
+  "reference_scalar_text_bytes": 2702,
+  "measurement_compiler": "GCC 13.3.0 Release",
+  "measurement_flags": "-O3 -DNDEBUG -fstack-usage; AVX2 -mavx2",
+  "scalar_text_bytes": 6218,
+  "scalar_rodata_bytes": 80,
+  "scalar_writable_data_bytes": 16,
+  "scalar_public_frame_bytes": 1328,
+  "scalar_nested_permutation_frame_bytes": 56,
+  "scalar_max_call_path_estimate_bytes": 1384,
+  "avx2_rodata_bytes": 900,
+  "avx2_writable_data_bytes": 16,
+  "avx2_public_frame_bytes": 1440,
+  "avx2_max_call_path_estimate_bytes": 5696,
+  "stack_measurement_method": "GCC -fstack-usage .su static frame reports; maximum call path is a source call-graph sum and is an estimate, not a measured runtime stack high-water mark",
+  "measurement_date_utc": "2026-12-18"
 }

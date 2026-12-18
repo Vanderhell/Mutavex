@@ -1,17 +1,82 @@
 {
-  "benchmark_hardware_provenance": "exact historical CPU unrecorded",
-  "fixed_eight_lane_batch_speedup_by_key_bytes": {
-    "128": 3.291,
-    "16": 3.552,
-    "256": 3.224,
-    "32": 3.693,
-    "64": 3.457
+  "historical_recovered_campaign": {
+    "benchmark_hardware_provenance": "exact historical CPU unrecorded",
+    "fixed_eight_lane_batch_speedup_by_key_bytes": {
+      "128": 3.291,
+      "16": 3.552,
+      "256": 3.224,
+      "32": 3.693,
+      "64": 3.457
+    },
+    "flexible_eight_lane_mixed_batch_speedup_by_key_bytes": {
+      "128": 2.15,
+      "16": 2.204,
+      "256": 2.228,
+      "32": 2.101,
+      "64": 2.143
+    }
   },
-  "flexible_eight_lane_mixed_batch_speedup_by_key_bytes": {
-    "128": 2.15,
-    "16": 2.204,
-    "256": 2.228,
-    "32": 2.101,
-    "64": 2.143
+  "current_project_built_reruns": {
+    "fixed8": {
+      "overall_median_speedup": 3.477875,
+      "overall_min_speedup": 2.852054,
+      "overall_max_speedup": 4.187672,
+      "by_batch_size": {}
+    },
+    "flexible": {
+      "overall_median_speedup": 1.782047,
+      "overall_min_speedup": 0.942111,
+      "overall_max_speedup": 3.640172,
+      "by_batch_size": {
+        "1": {
+          "median_speedup": 0.999303,
+          "min": 0.990871,
+          "max": 1.023555,
+          "groups": 80
+        },
+        "2": {
+          "median_speedup": 1.00288,
+          "min": 0.942111,
+          "max": 1.139014,
+          "groups": 80
+        },
+        "3": {
+          "median_speedup": 1.224734,
+          "min": 1.01981,
+          "max": 1.62002,
+          "groups": 80
+        },
+        "4": {
+          "median_speedup": 1.600927,
+          "min": 1.30334,
+          "max": 2.070223,
+          "groups": 80
+        },
+        "5": {
+          "median_speedup": 1.989519,
+          "min": 1.654656,
+          "max": 2.489636,
+          "groups": 80
+        },
+        "6": {
+          "median_speedup": 2.383541,
+          "min": 1.943685,
+          "max": 2.897738,
+          "groups": 80
+        },
+        "7": {
+          "median_speedup": 2.721383,
+          "min": 1.731747,
+          "max": 3.305485,
+          "groups": 80
+        },
+        "8": {
+          "median_speedup": 3.091185,
+          "min": 2.08328,
+          "max": 3.640172,
+          "groups": 80
+        }
+      }
+    }
   }
 }

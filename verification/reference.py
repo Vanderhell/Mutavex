@@ -27,14 +27,34 @@ def dimension(stage,depth,domain):
     return stage if stage<depth else 2*depth-1-stage
 
 def permute(state,domain):
+    return permute_prefix(state,domain,2*(len(state).bit_length()-1))
+
+def permute_prefix(state,domain,stage_count):
     s=list(state); n=len(s); depth=n.bit_length()-1
-    for stage in range(2*depth):
+    if stage_count < 0 or stage_count > 2*depth:
+        raise ValueError("invalid reduced stage count")
+    for stage in range(stage_count):
         mask=1<<dimension(stage,depth,domain)
         for i in range(n):
             if i&mask: continue
             j=i|mask; c=(domain+GAMMA*(1+n*stage+i))&MASK
             e=(domain+GAMMA*(1+n*stage+j))&MASK
             s[i]=cell(s[i],s[j],c); s[j]=cell(s[j],s[i],e)
+    return s
+
+def permute_window(state,domain,first_stage,stage_count):
+    s=list(state); n=len(s); depth=n.bit_length()-1
+    if first_stage<0 or stage_count<0 or first_stage+stage_count>2*depth:
+        raise ValueError("invalid permutation window")
+    for stage in range(first_stage,first_stage+stage_count):
+        mask=1<<dimension(stage,depth,domain)
+        for i in range(n):
+            if i&mask: continue
+            j=i|mask
+            c=(domain+GAMMA*(1+n*stage+i))&MASK
+            d=(domain+GAMMA*(1+n*stage+j))&MASK
+            s[i]=cell(s[i],s[j],c)
+            s[j]=cell(s[j],s[i],d)
     return s
 
 def initialize(key,context_length):
