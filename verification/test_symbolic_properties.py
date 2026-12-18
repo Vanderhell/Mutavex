@@ -42,7 +42,7 @@ def cell_bv(a, b, c, fold=False):
     return z3.simplify(result) if fold else result
 
 
-def dim_v1(stage, depth, domain):
+def dim_out(stage, depth, domain):
     if domain == ref.DOMAINS["OUT"]:
         return stage if stage < depth else stage - depth
     return stage if stage < depth else 2 * depth - 1 - stage
@@ -53,7 +53,7 @@ def permute_bv(state, domain, fold=False):
     n = len(s)
     depth = n.bit_length() - 1
     for stage in range(2 * depth):
-        dimension = dim_v1(stage, depth, domain)
+        dimension = dim_out(stage, depth, domain)
         mask = 1 << dimension
         for i in range(n):
             if i & mask:

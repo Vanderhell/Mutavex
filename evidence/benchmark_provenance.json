@@ -6,7 +6,8 @@
     "configuration": "Release, -O3 -DNDEBUG -fstack-usage; AVX2 backend -mavx2",
     "shake": "OpenSSL 3.0.13 EVP SHAKE256; framing MUTAVEX-BENCH-V1 || LE32(key_len) || key || LE32(context_len) || context; per-derivation EVP reset/init/absorb/final",
     "method": "monotonic clock; warm-up; 7 repetitions per key/context/output/backend; CSV stores per-sample timing",
-    "source_revision": "96047feaa2d5f259acf8222e505d32ea73e1eb95; working tree modified; production source and header unchanged",
+    "source_base_commit": "96047feaa2d5f259acf8222e505d32ea73e1eb95",
+    "source_state": "Benchmark ran from the uncommitted source tree based on source_base_commit; exact measured source components are identified by source_hashes. Production source and public header are identified by their hashes.",
     "measurement_date_utc": "2026-12-18",
     "source_hashes": {
       "src/mutavex.c": "db4f4421deb902b66ae4ab9cef077ae185b6ce39f5e96356dd32c12549b165ed",
@@ -23,7 +24,8 @@
     "compiler": "GCC 13.3.0",
     "configuration": "Release, -O3 -DNDEBUG; AVX2 adapter -mavx2",
     "method": "existing fixed and flexible test-only derivation benchmarks; output equality checked against sequential public API",
-    "source_revision": "96047feaa2d5f259acf8222e505d32ea73e1eb95 plus verification-only adapters; production source/header unchanged",
+    "source_base_commit": "96047feaa2d5f259acf8222e505d32ea73e1eb95",
+    "source_state": "Benchmark ran from the source tree based on source_base_commit with verification-only adapters; component hashes identify measured files. Production source/header are identified by production hashes.",
     "measurement_date_utc": "2026-12-18"
   }
 }

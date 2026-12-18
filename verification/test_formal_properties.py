@@ -740,7 +740,7 @@ def main():
     results = {"seed":SEED,"bitwuzla":bitwuzla.version(),"cell_cases":cell_cases,
                "inverse_cases":inverse_cases,"pair_cases":pair_cases,
                "boundary_cases":boundary_count,"derivation_cases":derivations,
-               "frozen_v1_fixtures":fixture_count,
+               "frozen_final_fixtures":fixture_count,
                "frozen_output_blocks":sum(len(v["blocks"]) for v in fixtures),
                "formal":formal,"cryptominisat":cryptominisat,"claasp":claasp,
                "controller_queries":controllers,

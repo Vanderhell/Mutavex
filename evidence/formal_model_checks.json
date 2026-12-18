@@ -250,7 +250,7 @@
     }
   },
   "frozen_output_blocks": 30,
-  "frozen_v1_fixtures": 5,
+  "frozen_final_fixtures": 5,
   "inverse_cases": 1024,
   "nontrivial_identity": {
     "b": 3319247921,

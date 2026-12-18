@@ -1,0 +1,150 @@
+name: Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      mathematical:
+        description: Run bounded mathematical analysis campaigns
+        type: boolean
+        required: false
+        default: false
+      formal:
+        description: Run optional external solver campaigns
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.compiler }} ${{ matrix.backend }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            compiler: gcc
+            backend: scalar
+          - os: ubuntu-latest
+            compiler: gcc
+            backend: avx2
+          - os: ubuntu-latest
+            compiler: clang
+            backend: scalar
+          - os: ubuntu-latest
+            compiler: clang
+            backend: avx2
+          - os: windows-latest
+            compiler: msvc
+            backend: scalar
+          - os: windows-latest
+            compiler: msvc
+            backend: avx2
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Configure
+        shell: bash
+        run: |
+          args=(-S . -B build -DBUILD_TESTING=ON -DMUTAVEX_BUILD_EXAMPLES=ON)
+          if [[ "${{ matrix.backend }}" == avx2 ]]; then args+=(-DMUTAVEX_BUILD_AVX2=ON); fi
+          if [[ "${{ matrix.compiler }}" == clang ]]; then export CC=clang; export CXX=clang++; fi
+          if [[ "${{ matrix.compiler }}" == msvc ]]; then cmake -S . -B build -A x64 -DBUILD_TESTING=ON -DMUTAVEX_BUILD_EXAMPLES=ON $([[ "${{ matrix.backend }}" == avx2 ]] && echo -DMUTAVEX_BUILD_AVX2=ON); else cmake "${args[@]}"; fi
+      - name: Build and test
+        shell: bash
+        run: |
+          cmake --build build --config Release --parallel
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Install and build independent consumer
+        shell: bash
+        run: |
+          prefix="$RUNNER_TEMP/mutavex-install"
+          cmake -S . -B install-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build install-build --config Release --parallel
+          cmake --install install-build --config Release --prefix "$prefix"
+          cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_BUILD_TYPE=Release
+          cmake --build consumer-build --config Release --parallel
+          ctest --test-dir consumer-build -C Release --output-on-failure
+      - name: Verify evidence manifest
+        run: python verification/verify_manifest.py .
+
+  sanitizers:
+    name: ${{ matrix.compiler }} ASan + UBSan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Configure, build, and test
+        shell: bash
+        run: |
+          if [[ "${{ matrix.compiler }}" == clang ]]; then export CC=clang; export CXX=clang++; fi
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DMUTAVEX_SANITIZERS=ON -DMUTAVEX_BUILD_AVX2=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+  browser:
+    name: WebAssembly browser verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: mymindstorm/setup-emsdk@v14
+      - uses: browser-actions/setup-chrome@v1
+      - name: Build production C implementation to WebAssembly
+        shell: bash
+        run: |
+          emcc -O3 -std=c11 -I include src/mutavex.c docs/demo/wasm_api.c \
+            -sALLOW_MEMORY_GROWTH=1 \
+            -sEXPORTED_FUNCTIONS='["_mutavex_demo_derive","_malloc","_free"]' \
+            -sEXPORTED_RUNTIME_METHODS=HEAPU8 \
+            -sMODULARIZE=1 -sEXPORT_NAME=MutavexModule \
+            -o docs/demo/mutavex.js
+      - name: Exercise browser interface and frozen vectors
+        shell: bash
+        run: |
+          python -m http.server 8765 --directory docs/demo > "$RUNNER_TEMP/http.log" 2>&1 &
+          chrome --headless --no-sandbox --disable-gpu --remote-allow-origins='*' \
+            --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/chrome" about:blank \
+            > "$RUNNER_TEMP/chrome.log" 2>&1 &
+          node verification/test_browser_demo.cjs
+
+  optional-mathematical:
+    name: Optional bounded mathematical analysis
+    if: inputs.mathematical
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DMUTAVEX_BUILD_MATHEMATICAL_VERIFICATION=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build -R 'test_(differential_properties|linear_correlations|integral_properties|related_keys|state_reconstruction|reduced_stage_analysis|multistage_analysis)' --output-on-failure
+
+  optional-formal:
+    name: Optional external solver verification
+    if: inputs.formal
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver bitwuzla pycryptosat
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DMUTAVEX_BUILD_FORMAL_VERIFICATION=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build -R 'test_(symbolic_properties|formal_properties)' --output-on-failure

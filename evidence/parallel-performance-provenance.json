@@ -1,7 +1,7 @@
 {
   "compiler": "GCC 13.3.0",
   "configuration": "Release, -O3 -DNDEBUG; AVX2 adapter compiled with -mavx2",
-  "exact_source_revision": "not recorded",
+  "source_commit": null,
   "hardware_provenance": "Exact historical CPU is not recorded. No hardware is attributed to these measurements.",
   "measurement_dates_utc": {
     "fixed_batch_performance.csv": "2026-12-16T17:20:22.327065Z",
@@ -9,22 +9,20 @@
   },
   "measurements": [
     {
-      "historical_input_artifact": "not retained under its internal filename",
-      "labels_sanitized": true,
+      "historical_input_artifact": "not retained",
       "public_path": "evidence/fixed_batch_performance.csv",
       "public_sha256": "a160f1a11706d7869ab0aa1328fab6fa026dad7b234c2f246e96464245fcd075",
       "recovered_source_sha256": "81cee116de1f38da15fd5588579d18b25045ce8cc7a76256d2fa16a5b1d104e9",
       "rows": 3360,
-      "source_revision": "not recorded"
+      "source_commit": null
     },
     {
-      "historical_input_artifact": "not retained under its internal filename",
-      "labels_sanitized": true,
+      "historical_input_artifact": "not retained",
       "public_path": "evidence/flexible_batch_performance.csv",
       "public_sha256": "0e13f74df5f42553589d6b57bb0be7352ac75993d60440c6fad0b4433c666b57",
       "recovered_source_sha256": "33afe1a113e47018e798a5f79c808740157b35b61f6d6c385fd2b6cf4cf64c46",
       "rows": 13720,
-      "source_revision": "not recorded"
+      "source_commit": null
     }
   ],
   "optimization": "-O3 -DNDEBUG",
@@ -60,7 +58,8 @@
       "flexible": 13720
     },
     "baseline": "sequential public API derivations with identical key/context/output lengths",
-    "source_revision": "96047feaa2d5f259acf8222e505d32ea73e1eb95 (working tree at execution)",
+    "source_base_commit": "96047feaa2d5f259acf8222e505d32ea73e1eb95",
+    "source_state": "The recorded source hashes identify the benchmark sources, adapters, and production source used by this run.",
     "verification_adapter_sha256": "4f57e9d9edc3617d19666a13275af4a2a661e5ac714e372d6b202bea83edbf01",
     "benchmark_sources_sha256": {
       "benchmarks/benchmark_parallel_fixed.c": "46fa9bdc25e682898fc6d55fd2f96aa7504a1c222a0a426358ad582755e9dc8c",

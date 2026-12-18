@@ -1,14 +1,18 @@
 {
   "status": "PASS",
   "browser": "Microsoft Edge headless",
+  "compiler": "Emscripten 3.1.6",
+  "build": "Production C11 source plus local WASM adapter; modularized loader; HEAPU8 runtime export; dynamic memory growth",
   "frozen_vector_comparisons": 5,
   "tested_controls": 12,
-  "local_requests": [
+  "local_asset_requests": [
     "/",
     "/style.css",
     "/mutavex.js",
     "/app.js",
     "/mutavex.wasm"
   ],
-  "remote_requests": []
+  "remote_requests": [],
+  "production_source_sha256": "8352a1533572d2577afbb23b38bd6c0811ef13ea06662f8769c6515dd1f1185c",
+  "wasm_adapter_sha256": "89a3a11bd4f2e8dfe37ec4d39e70a1f13c3f127dca8896f92e011c5327f4896a"
 }
