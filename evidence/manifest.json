@@ -3,7 +3,7 @@
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
   "file_count_excluding_manifest": 124,
-  "source_fingerprint_sha256": "fa73b8748976c511949de28b0b218e15f2563e074d6d7e479fa3f545e59cd0f8",
+  "source_fingerprint_sha256": "6b08f7471ce38e1aa28d27edec5890e6b48c3e68e35f4b39defb7420326d7c20",
   "files": [
     {
       "path": ".gitattributes",
@@ -342,8 +342,8 @@
     },
     {
       "path": "evidence/clearing_recovery_summary.csv",
-      "bytes": 23380,
-      "sha256": "9e31dd94e1e162db7f29c2c378091b03b777055af719bd35117bd60011fa3362"
+      "bytes": 23219,
+      "sha256": "de25dbd2e3ba0767afeea7fa1ddc44b26ceef4d7e5781ec35a52cac0289bef0d"
     },
     {
       "path": "evidence/controller-configurations.csv.gz",
