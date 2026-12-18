@@ -4,26 +4,26 @@ All figures are measurements of this implementation, not general performance gua
 
 ## Explicit-buffer clearing impact
 
-A matched local GCC 13.3.0 Release comparison was run on the same AMD Ryzen 7 7730U host under Ubuntu 24.04/WSL2, with `-O3 -DNDEBUG` and AVX2 `-mavx2`. The pre-hardening executable was built from the immediately preceding `master` source before edits; the hardened executable used the same build directory, compiler, flags, benchmark program, seven repetitions, inputs, and workload matrix. The figures below are medians across the seven `ns_per_operation` samples for 8-byte contexts. 4096-byte throughput is median MiB/s. Values are baseline → hardened, so these rows report the observed cost/benefit of explicit-buffer clearing and accompanying requested cleanup only; they are not historical campaign measurements.
+A matched local GCC 13.3.0 Release comparison was run on the same AMD Ryzen 7 7730U host under Ubuntu 24.04/WSL2, with `-O3 -DNDEBUG` and AVX2 `-mavx2`. The pre-hardening executable used source commit `b86b297658059b6506589f9aadc9f69d9d230c06`; the hardened executable used source commit `cf4ce91921ab0f376c4aa0fa9c883afd7c5663fd`. Both used the same build directory, compiler, flags, benchmark program, seven repetitions, inputs, and workload matrix. Each backend CSV contains 560 Mutavex and 560 SHAKE256 EVP timed rows: five key profiles, 8- and 64-byte contexts, eight output lengths (1, 16, 32, 64, 136, 256, 1024, 4096 bytes), and seven samples. The figures below use only the matching Mutavex implementation rows, taking the median of seven `ns_per_operation` samples for the 8-byte context. The 4096-byte throughput is median MiB/s. Values are baseline → hardened; these paired runs measure the combined source cleanup and explicit-buffer clearing changes and are not historical campaign measurements. Raw CSVs: [scalar baseline](../evidence/buffer-clearing-baseline-scalar.csv), [scalar hardened](../evidence/buffer-clearing-hardened-scalar.csv), [AVX2 baseline](../evidence/buffer-clearing-baseline-avx2.csv), [AVX2 hardened](../evidence/buffer-clearing-hardened-avx2.csv). Full provenance is in [`buffer_clearing_benchmark_provenance.json`](../evidence/buffer_clearing_benchmark_provenance.json).
 
 | Backend | Key bytes | 1-byte latency (ns) | 136-byte latency (ns) | 4096-byte throughput (MiB/s) |
 |---|---:|---:|---:|---:|
-| Scalar | 16 | 583.2 → 595.3 (+2.1%) | 974.2 → 1004.8 (+3.1%) | 345.20 → 302.89 (-12.3%) |
-| Scalar | 32 | 586.1 → 673.0 (+14.8%) | 968.7 → 1091.7 (+12.7%) | 342.10 → 300.16 (-12.3%) |
-| Scalar | 64 | 1085.3 → 1076.0 (-0.9%) | 1798.2 → 2030.2 (+12.9%) | 295.25 → 287.42 (-2.7%) |
-| Scalar | 128 | 1991.6 → 2011.0 (+1.0%) | 3312.9 → 3510.0 (+6.0%) | 272.14 → 257.55 (-5.4%) |
-| Scalar | 256 | 4196.2 → 4262.7 (+1.6%) | 6854.6 → 7006.0 (+2.2%) | 252.62 → 255.41 (+1.1%) |
-| AVX2 | 16 | 556.2 → 541.3 (-2.7%) | 853.6 → 903.1 (+5.8%) | 671.95 → 531.10 (-21.0%) |
-| AVX2 | 32 | 558.9 → 536.3 (-4.0%) | 846.8 → 903.7 (+6.7%) | 671.45 → 537.57 (-19.9%) |
-| AVX2 | 64 | 804.8 → 832.0 (+3.4%) | 1415.9 → 1540.2 (+8.8%) | 468.71 → 350.65 (-25.2%) |
-| AVX2 | 128 | 1276.2 → 1431.9 (+12.2%) | 2354.7 → 2837.2 (+20.5%) | 355.74 → 303.49 (-14.7%) |
-| AVX2 | 256 | 2535.1 → 2526.8 (-0.3%) | 4504.2 → 4746.9 (+5.4%) | 290.99 → 269.67 (-7.3%) |
+| Scalar | 16 | 611.9 → 615.3 (+0.6%) | 1384.3 → 1440.7 (+4.1%) | 170.14 → 130.79 (-23.1%) |
+| Scalar | 32 | 609.4 → 673.6 (+10.5%) | 1377.4 → 1591.9 (+15.6%) | 169.14 → 142.91 (-15.5%) |
+| Scalar | 64 | 1385.3 → 1395.7 (+0.7%) | 2810.1 → 3103.2 (+10.4%) | 89.86 → 78.61 (-12.5%) |
+| Scalar | 128 | 3208.2 → 3222.4 (+0.4%) | 5857.1 → 6178.6 (+5.5%) | 45.99 → 42.99 (-6.5%) |
+| Scalar | 256 | 7399.8 → 7597.7 (+2.7%) | 12683.2 → 13033.0 (+2.8%) | 23.20 → 21.65 (-6.7%) |
+| AVX2 | 16 | 396.5 → 455.9 (+15.0%) | 1140.3 → 1265.1 (+10.9%) | 880.99 → 533.84 (-39.4%) |
+| AVX2 | 32 | 395.6 → 443.5 (+12.1%) | 1124.2 → 1266.3 (+12.6%) | 878.82 → 552.46 (-37.1%) |
+| AVX2 | 64 | 818.1 → 800.6 (-2.1%) | 2044.5 → 2305.4 (+12.8%) | 440.22 → 254.10 (-42.3%) |
+| AVX2 | 128 | 1745.4 → 2122.4 (+21.6%) | 3909.7 → 4808.5 (+23.0%) | 221.21 → 131.32 (-40.6%) |
+| AVX2 | 256 | 4072.7 → 4069.0 (-0.1%) | 7951.0 → 8596.1 (+8.1%) | 108.48 → 73.64 (-32.1%) |
 
-These are single matched campaigns and show measurable long-output throughput regressions in most profiles, especially AVX2. They are reported rather than hidden; no claim is made that the clearing overhead is negligible. Raw paired measurements were retained outside the repository during the comparison and are not represented as historical project evidence.
+These single matched campaigns show measurable throughput regressions for every tested scalar and AVX2 profile at 4096 bytes. They are reported rather than hidden; no claim is made that the clearing overhead is negligible. The raw per-sample records and provenance are now retained in the repository.
 
 ## Single derivation
 
-The current campaign used GCC 13.3.0 Release (`-O3 -DNDEBUG`) on an AMD Ryzen 7 7730U with Radeon Graphics, Ubuntu 24.04 under WSL2 (kernel 5.15.167.4). The AVX2 backend was explicitly compiled with `-mavx2`. OpenSSL 3.0.13 EVP SHAKE256 used the same `MUTAVEX-BENCH-V1 || LE32(key_len) || key || LE32(context_len) || context` input framing, requested output size, and per-call reset, initialization, absorption, finalization and extraction. Timing used a monotonic clock, warm-up, and seven repetitions per group. Values below use 8-byte context and median latency; the 4096-byte values are throughput in MiB/s.
+The following tables are the historical pre-hardening campaign for the source state identified in [`benchmark_provenance.json`](../evidence/benchmark_provenance.json); they are retained as historical evidence and do not describe the current hardened implementation. That campaign used GCC 13.3.0 Release (`-O3 -DNDEBUG`) on an AMD Ryzen 7 7730U with Radeon Graphics, Ubuntu 24.04 under WSL2 (kernel 5.15.167.4). The AVX2 backend was explicitly compiled with `-mavx2`. OpenSSL 3.0.13 EVP SHAKE256 used the same `MUTAVEX-BENCH-V1 || LE32(key_len) || key || LE32(context_len) || context` input framing, requested output size, and per-call reset, initialization, absorption, finalization and extraction. Timing used a monotonic clock, warm-up, and seven repetitions per group. Values below use 8-byte context and median latency; the 4096-byte values are throughput in MiB/s.
 
 | Key bytes | Scalar 1 B (µs) | AVX2 1 B (µs) | SHAKE 1 B (µs) | Scalar 136 B (µs) | AVX2 136 B (µs) | SHAKE 136 B (µs) | Scalar 4096 B (MiB/s) | AVX2 4096 B (MiB/s) | SHAKE 4096 B (MiB/s) |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

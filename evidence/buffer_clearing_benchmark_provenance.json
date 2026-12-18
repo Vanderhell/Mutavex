@@ -1,0 +1,32 @@
+{
+  "campaign": "paired explicit-buffer-clearing performance comparison",
+  "measurement_date_utc": "2026-12-18",
+  "hardware": "AMD Ryzen 7 7730U with Radeon Graphics",
+  "operating_system": "Ubuntu 24.04 under WSL2; Linux kernel 5.15.167.4",
+  "compiler": "GCC 13.3.0",
+  "configuration": "Release; -O3 -DNDEBUG; AVX2 library additionally compiled with -mavx2",
+  "baseline_source_commit": "b86b297658059b6506589f9aadc9f69d9d230c06",
+  "hardened_source_commit": "cf4ce91921ab0f376c4aa0fa9c883afd7c5663fd",
+  "method": "Same existing benchmark executables, build directory, inputs, monotonic timer, warm-up, and seven repetitions. Comparisons use only the matching Mutavex implementation rows; SHAKE256 EVP rows are retained in the CSV but excluded from the clearing comparison.",
+  "matrix": {
+    "key_bytes": [16, 32, 64, 128, 256],
+    "context_bytes": [8, 64],
+    "output_bytes": [1, 16, 32, 64, 136, 256, 1024, 4096],
+    "repetitions": 7,
+    "mutavex_rows_per_csv": 560,
+    "shake256_evp_rows_per_csv": 560,
+    "total_rows_per_csv": 1120
+  },
+  "reproduction": [
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DMUTAVEX_BUILD_AVX2=ON -DMUTAVEX_BUILD_BENCHMARKS=ON",
+    "cmake --build build --config Release --target benchmark_derivation benchmark_derivation_avx2 --parallel 4",
+    "./build/benchmark_derivation <output.csv>",
+    "./build/benchmark_derivation_avx2 <output.csv>"
+  ],
+  "raw_files": [
+    "buffer-clearing-baseline-scalar.csv",
+    "buffer-clearing-hardened-scalar.csv",
+    "buffer-clearing-baseline-avx2.csv",
+    "buffer-clearing-hardened-avx2.csv"
+  ]
+}

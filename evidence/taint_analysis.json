@@ -1,4 +1,5 @@
 {
+  "production_source_state": "Pre-hardening implementation, before explicit-buffer secure erasure was added; these observations do not cover the hardened implementation.",
   "gcc": {
     "compiler": "GCC 13.3.0",
     "objdump": "GNU objdump 2.42",

@@ -94,6 +94,7 @@
   "limitations": [
     "Cryptographic security has not been established.",
     "Historical benchmark records with incomplete provenance are identified separately in their provenance files.",
+    "Retained dudect and taint-analysis measurements cover the pre-hardening implementation and do not assess the later explicit-buffer clearing changes.",
     "Some bounded solver queries returned UNKNOWN; see the solver evidence for query-level outcomes."
   ],
   "locally_verified_configurations": [

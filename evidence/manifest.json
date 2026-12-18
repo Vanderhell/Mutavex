@@ -2,8 +2,8 @@
   "format": "Mutavex source manifest 1",
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
-  "file_count_excluding_manifest": 80,
-  "source_fingerprint_sha256": "f2d63c1bfbb9f4bffb6fc337ad595c710b56fb4cd9924b5941b5d4fc8de7cd02",
+  "file_count_excluding_manifest": 85,
+  "source_fingerprint_sha256": "0f03e39c3962ecda3edc646805ceeb63eda81578c728519c87ba69749f2b8661",
   "files": [
     {
       "path": ".gitattributes",
@@ -37,8 +37,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3563,
-      "sha256": "79d61bb199364019df75b4cd02303e01e28172f864450162ed89265de7a53474"
+      "bytes": 3648,
+      "sha256": "2b3df68efe583908c8a92c346a14e77219536cc196871c8a5c5c5f14b4b14db7"
     },
     {
       "path": "SECURITY.md",
@@ -72,18 +72,18 @@
     },
     {
       "path": "docs/PERFORMANCE.md",
-      "bytes": 7288,
-      "sha256": "9dc74ac27a5b0bbba544fe18a23b39ffeffd48d7fe277e0740eb53342ce039b3"
+      "bytes": 8183,
+      "sha256": "1b9b43dd3acec0e0db324a193f35a2e8261d9434ef0368f882c0f0145c73dc83"
     },
     {
       "path": "docs/SECURITY_ANALYSIS.md",
-      "bytes": 12575,
-      "sha256": "dfee885531688fd674c330dc89ab06c078a82af0590d5099eac783802f7724c9"
+      "bytes": 12737,
+      "sha256": "b374ec250f9d8b23972e7015f00ab895361147f4ac3a27e3026c265eb3d2a5ad"
     },
     {
       "path": "docs/VERIFICATION.md",
-      "bytes": 7723,
-      "sha256": "6a7bbe5e24f98489321bbbf3ff8dec1270c2f887cad52155032bb7bbb1024677"
+      "bytes": 7880,
+      "sha256": "17d655634b247727e50e85ec73c5394ff48ac79b3a1eafa4c501d5002c6cb449"
     },
     {
       "path": "docs/demo/app.js",
@@ -124,6 +124,31 @@
       "path": "evidence/browser_demo_test.json",
       "bytes": 612,
       "sha256": "d98f25fcd2eb049ccfe05e64377890946e183bf83c65c4d683af2c2915d52f4e"
+    },
+    {
+      "path": "evidence/buffer-clearing-baseline-avx2.csv",
+      "bytes": 105610,
+      "sha256": "1c224edd0fdfd73e36b150a1a41ccb9f79c7fb39c2ce4cf85a23131e7b52351c"
+    },
+    {
+      "path": "evidence/buffer-clearing-baseline-scalar.csv",
+      "bytes": 106656,
+      "sha256": "acb410bf24fbfed2c15be1f468d5e1db9e177ded1a6de1798e7b73c2910d6036"
+    },
+    {
+      "path": "evidence/buffer-clearing-hardened-avx2.csv",
+      "bytes": 105540,
+      "sha256": "c9e2a973140fd657878004e7e832b3585da9afe320e5a31708d9a7a78af11588"
+    },
+    {
+      "path": "evidence/buffer-clearing-hardened-scalar.csv",
+      "bytes": 106585,
+      "sha256": "7dc08b4738896f3a2bcb1efae2340a09f856ad58b9616eba7768dd275fab9791"
+    },
+    {
+      "path": "evidence/buffer_clearing_benchmark_provenance.json",
+      "bytes": 1612,
+      "sha256": "d547951d6e4a9704893efcac63559b3f10640ad6ca44dbc3410cb8394a05a256"
     },
     {
       "path": "evidence/claasp_sage_verification.json",
@@ -267,13 +292,13 @@
     },
     {
       "path": "evidence/taint_analysis.json",
-      "bytes": 3252,
-      "sha256": "563dc2e29cf23d2a7760aad780148c78ec9034477d5ae7f6cf20d2cb66c21014"
+      "bytes": 3424,
+      "sha256": "ad783abbb0b3b9b93dfe427798ba08a90bbdb419b1070da0fff278c10aa51440"
     },
     {
       "path": "evidence/verification_summary.json",
-      "bytes": 6106,
-      "sha256": "7aa0ad2007bf54477d72eee56d993b5af2c612fb3d680f4a02a310819cf34f6f"
+      "bytes": 6262,
+      "sha256": "472a4a176a060c9a7c848d7f3de4c9901aaa01aa2fd3c4b61fb76ac0b3ebd05c"
     },
     {
       "path": "examples/consumer/CMakeLists.txt",
