@@ -19,6 +19,16 @@
 #define MUTAVEX_NOINLINE
 #endif
 
+static MUTAVEX_NOINLINE void secure_zero(void *buffer, size_t length)
+{
+    volatile unsigned char *p = (volatile unsigned char *)buffer;
+    while (length != 0u) {
+        *p = 0u;
+        ++p;
+        --length;
+    }
+}
+
 #ifndef MUTAVEX_DIRECT_PAIR_TRAVERSAL
 #define MUTAVEX_DIRECT_PAIR_TRAVERSAL 1
 #endif
@@ -186,9 +196,9 @@ static inline void permute_stage_scalar(uint32_t *s, size_t n, uint32_t domain,
         for (size_t offset = 0; offset < m; ++offset) {
             const size_t i = base + offset;
             const size_t j = i + m;
-            const uint32_t d = c + pair_delta;
+            const uint32_t e = c + pair_delta;
             const uint32_t a = cell(s[i], s[j], c);
-            const uint32_t b = cell(s[j], a, d);
+            const uint32_t b = cell(s[j], a, e);
             s[i] = a;
             s[j] = b;
             c += GAMMA;
@@ -266,7 +276,7 @@ static inline __m256i cell_vector(__m256i a, __m256i b, __m256i c)
 #if MUTAVEX_PACKED_SMALL_DIMENSIONS
 /* Packed small-dimension stage, retained for the production default path. */
 static inline void permute_small_group_avx2(uint32_t *s, size_t base,
-                                             size_t n, uint32_t stage_constant,
+                                             uint32_t stage_constant,
                                              unsigned dimension)
 {
     __m256i p, pinv;
@@ -308,7 +318,6 @@ static inline void permute_small_group_avx2(uint32_t *s, size_t base,
     const __m256i y1 = dimension == 2u ? u1 : _mm256_permutevar8x32_epi32(u1, pinv);
     _mm256_storeu_si256((__m256i *)(void *)(s + base), y0);
     _mm256_storeu_si256((__m256i *)(void *)(s + base + 8u), y1);
-    (void)n;
 }
 #endif
 
@@ -320,22 +329,13 @@ static void precompute_out_avx2(uint32_t *s, size_t n)
         const size_t m = (size_t)1u << d;
         const size_t begin = n - 2u*m, end = n - m;
         unsigned h = 0u;
-#if MUTAVEX_PACKED_SMALL_DIMENSIONS && 0
-        if (n <= 32u && d >= 4u) {
-            permute_small_triple_avx2(s, n, begin, end, UINT32_C(0x4F555450), 0u, 0);
-#ifdef MUTAVEX_TEST_INSTRUMENT
-            test_counts.logical_cells += 3u * (uint64_t)(end - begin);
-            test_counts.precompute_cells += 3u * (uint64_t)(end - begin);
-#endif
-            h = 3u;
-        }
-#elif MUTAVEX_PACKED_SMALL_DIMENSIONS
+#if MUTAVEX_PACKED_SMALL_DIMENSIONS
         if (d >= 4u) {
             for (; h < 3u; ++h) {
                 const uint32_t sc = UINT32_C(0x4F555450)
                                   + GAMMA * (uint32_t)(1u + n*h);
                 for (size_t base = begin; base < end; base += 16u)
-                    permute_small_group_avx2(s, base, n, sc, h);
+                    permute_small_group_avx2(s, base, sc, h);
 #ifdef MUTAVEX_TEST_INSTRUMENT
                 test_counts.logical_cells += (uint64_t)(end - begin);
                 test_counts.precompute_cells += (uint64_t)(end - begin);
@@ -427,6 +427,7 @@ static void permute_out_pruned_avx2(uint32_t *s, size_t n, size_t k, int prepare
         const uint32_t pair_delta = GAMMA * (uint32_t)m;
         for (size_t base = 0; base < n; base += 2u * m) {
             size_t offset = 0;
+            /* This vector path relies on the fixed eight-word extraction prefix. */
             if (m >= 8u && limit == 8u) {
                 const size_t i = base;
                 const size_t j = i + m;
@@ -510,9 +511,9 @@ static MUTAVEX_NOINLINE void output_batch8_avx2(const uint32_t *state, size_t n,
             for (size_t off = 0; off < m; ++off) {
                 const size_t i = base + off, j = i + m;
                 const __m256i c = _mm256_set1_epi32((int)(sc + GAMMA * (uint32_t)i));
-                const __m256i d = _mm256_set1_epi32((int)(sc + GAMMA * (uint32_t)j));
+                const __m256i e = _mm256_set1_epi32((int)(sc + GAMMA * (uint32_t)j));
                 const __m256i a = cell_vector(z[i], z[j], c);
-                const __m256i b = cell_vector(z[j], a, d);
+                const __m256i b = cell_vector(z[j], a, e);
 #ifdef MUTAVEX_TEST_INSTRUMENT
                 test_counts.logical_cells += 16u;
 #endif
@@ -535,8 +536,8 @@ static MUTAVEX_NOINLINE void output_batch8_avx2(const uint32_t *state, size_t n,
                 test_counts.logical_cells += 8u;
 #endif
                 if (off + m < 8u) {
-                    const __m256i d = _mm256_set1_epi32((int)(cword + GAMMA * (uint32_t)m));
-                    z[j] = cell_vector(z[j], a, d);
+                    const __m256i e = _mm256_set1_epi32((int)(cword + GAMMA * (uint32_t)m));
+                    z[j] = cell_vector(z[j], a, e);
 #ifdef MUTAVEX_TEST_INSTRUMENT
                     test_counts.logical_cells += 8u;
 #endif
@@ -549,6 +550,7 @@ static MUTAVEX_NOINLINE void output_batch8_avx2(const uint32_t *state, size_t n,
         _mm256_storeu_si256((__m256i *)(void *)values, z[word]);
         for (size_t lane = 0u; lane < 8u; ++lane)
             store_le32(output + lane * 32u + word * 4u, values[lane]);
+        secure_zero(values, sizeof values);
     }
 #else
     for (size_t lane = 0; lane < 8u; ++lane) {
@@ -561,10 +563,13 @@ static MUTAVEX_NOINLINE void output_batch8_avx2(const uint32_t *state, size_t n,
                 store_le32(encoded, values[lane]);
                 const size_t count = remaining - block_offset < 4u ? remaining - block_offset : 4u;
                 memcpy(output + block_offset, encoded, count);
+                secure_zero(encoded, sizeof encoded);
             }
+            secure_zero(values, sizeof values);
         }
     }
 #endif
+    secure_zero(z, n * sizeof z[0]);
 }
 
 static void permute_stage_avx2(uint32_t *s, size_t n, uint32_t domain,
@@ -589,12 +594,12 @@ static void permute_stage_avx2(uint32_t *s, size_t n, uint32_t domain,
                     stage_constant + GAMMA*(uint32_t)(i+2u), stage_constant + GAMMA*(uint32_t)(i+3u),
                     stage_constant + GAMMA*(uint32_t)(i+4u), stage_constant + GAMMA*(uint32_t)(i+5u),
                     stage_constant + GAMMA*(uint32_t)(i+6u), stage_constant + GAMMA*(uint32_t)(i+7u)};
-                const uint32_t dv[8] = {cv[0]+pair_delta,cv[1]+pair_delta,cv[2]+pair_delta,cv[3]+pair_delta,
+                const uint32_t ev[8] = {cv[0]+pair_delta,cv[1]+pair_delta,cv[2]+pair_delta,cv[3]+pair_delta,
                                         cv[4]+pair_delta,cv[5]+pair_delta,cv[6]+pair_delta,cv[7]+pair_delta};
                 const __m256i c = _mm256_loadu_si256((const __m256i *)(const void *)cv);
-                const __m256i d = _mm256_loadu_si256((const __m256i *)(const void *)dv);
+                const __m256i e = _mm256_loadu_si256((const __m256i *)(const void *)ev);
                 const __m256i a1 = cell_vector(a, b, c);
-                const __m256i b1 = cell_vector(b, a1, d);
+                const __m256i b1 = cell_vector(b, a1, e);
                 _mm256_storeu_si256((__m256i *)(void *)(s+i), a1);
                 _mm256_storeu_si256((__m256i *)(void *)(s+j), b1);
             }
@@ -602,7 +607,7 @@ static void permute_stage_avx2(uint32_t *s, size_t n, uint32_t domain,
     } else {
 #if MUTAVEX_PACKED_SMALL_DIMENSIONS
         for (size_t base = 0u; base < n; base += 16u) {
-            permute_small_group_avx2(s, base, n, stage_constant, dimension);
+            permute_small_group_avx2(s, base, stage_constant, dimension);
         }
 #else
         const uint32_t partner[8] = {
@@ -623,19 +628,19 @@ static void permute_stage_avx2(uint32_t *s, size_t n, uint32_t domain,
         const __m256i lower_mask = _mm256_loadu_si256((const __m256i *)(const void *)lower_bits);
         const __m256i upper_mask = _mm256_xor_si256(lower_mask, _mm256_set1_epi32(-1));
         for (size_t base = 0; base < n; base += 8u) {
-            uint32_t cv[8], dv[8];
+            uint32_t cv[8], ev[8];
             for (size_t lane = 0; lane < 8u; ++lane) {
                 cv[lane] = stage_constant + GAMMA * (uint32_t)(base + lane);
-                dv[lane] = cv[lane];
+                ev[lane] = cv[lane];
             }
             const __m256i c = _mm256_loadu_si256((const __m256i *)(const void *)cv);
-            const __m256i d = _mm256_loadu_si256((const __m256i *)(const void *)dv);
+            const __m256i e = _mm256_loadu_si256((const __m256i *)(const void *)ev);
             const __m256i x = _mm256_loadu_si256((const __m256i *)(const void *)(s + base));
             const __m256i partner_x = _mm256_permutevar8x32_epi32(x, perm);
             const __m256i a1all = cell_vector(x, partner_x, c);
             const __m256i after_a = _mm256_blendv_epi8(x, a1all, lower_mask);
             const __m256i updated_low_partner = _mm256_permutevar8x32_epi32(after_a, perm);
-            const __m256i b1all = cell_vector(x, updated_low_partner, d);
+            const __m256i b1all = cell_vector(x, updated_low_partner, e);
             const __m256i result = _mm256_blendv_epi8(after_a, b1all, upper_mask);
             _mm256_storeu_si256((__m256i *)(void *)(s + base), result);
         }
@@ -703,9 +708,9 @@ static void permute(uint32_t *s, size_t n, uint32_t domain)
             if ((i & mask) != 0u) continue;
             const size_t j = i | mask;
             const uint32_t c = domain + GAMMA * (uint32_t)(1u + n * stage + i);
-            const uint32_t d = domain + GAMMA * (uint32_t)(1u + n * stage + j);
+            const uint32_t e = domain + GAMMA * (uint32_t)(1u + n * stage + j);
             s[i] = cell(s[i], s[j], c);
-            s[j] = cell(s[j], s[i], d);
+            s[j] = cell(s[j], s[i], e);
         }
 #endif
     }
@@ -721,6 +726,7 @@ static void output_block(const uint32_t *state, size_t n, uint64_t index,
     z[n - 1u] ^= (uint32_t)(index >> 32);
     permute(z, n, UINT32_C(0x4F555450));
     for (size_t i = 0; i < 8u; ++i) store_le32(out + 4u * i, z[i]);
+    secure_zero(z, n * sizeof z[0]);
 }
 #endif
 
@@ -742,6 +748,7 @@ static void output_block_prefix(uint32_t *z, size_t n, uint64_t index,
         uint8_t encoded[4];
         store_le32(encoded, z[i]);
         memcpy(out + written, encoded, count);
+        secure_zero(encoded, sizeof encoded);
         written += count;
     }
 }
@@ -779,6 +786,7 @@ bool mutavex_derive(const uint8_t *key, size_t key_len,
         if (rem != 0u) memcpy(block, context + offset, rem);
         block[rem] = UINT8_C(0x80);
         for (size_t i = 0; i < 8u; ++i) s[i] ^= load_le32(block + 4u * i);
+        secure_zero(block, sizeof block);
     }
     permute(s, n, UINT32_C(0x46494E4C));
 
@@ -811,9 +819,13 @@ bool mutavex_derive(const uint8_t *key, size_t key_len,
         if (produced == 0u && output_len <= 32u) work = s;
         else memcpy(work, s, n * sizeof(uint32_t));
         output_block_prefix(work, n, index, output + produced, take, prepared);
+        if (work != s) secure_zero(z, n * sizeof z[0]);
         produced += take;
         if (produced < output_len) {
-            if (index == UINT64_MAX) return false;
+            if (index == UINT64_MAX) {
+                secure_zero(s, n * sizeof s[0]);
+                return false;
+            }
             ++index;
         }
     }
@@ -824,12 +836,17 @@ bool mutavex_derive(const uint8_t *key, size_t key_len,
         const size_t take = output_len - produced < sizeof block
                                 ? output_len - produced : sizeof block;
         memcpy(output + produced, block, take);
+        secure_zero(block, sizeof block);
         produced += take;
         if (produced < output_len) {
-            if (index == UINT64_MAX) return false;
+            if (index == UINT64_MAX) {
+                secure_zero(s, n * sizeof s[0]);
+                return false;
+            }
             ++index;
         }
     }
 #endif
+    secure_zero(s, n * sizeof s[0]);
     return true;
 }

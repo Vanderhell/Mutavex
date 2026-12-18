@@ -3,7 +3,7 @@
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
   "file_count_excluding_manifest": 80,
-  "source_fingerprint_sha256": "df264e201d63bdb38108d47bdd34204e04a5202895b608093865440adfb04594",
+  "source_fingerprint_sha256": "f2d63c1bfbb9f4bffb6fc337ad595c710b56fb4cd9924b5941b5d4fc8de7cd02",
   "files": [
     {
       "path": ".gitattributes",
@@ -72,13 +72,13 @@
     },
     {
       "path": "docs/PERFORMANCE.md",
-      "bytes": 5050,
-      "sha256": "cb5e12f756adae257e133a31a7ba009fb0ea85fca4a411c56234c5668caf978a"
+      "bytes": 7288,
+      "sha256": "9dc74ac27a5b0bbba544fe18a23b39ffeffd48d7fe277e0740eb53342ce039b3"
     },
     {
       "path": "docs/SECURITY_ANALYSIS.md",
-      "bytes": 11815,
-      "sha256": "64d7cc2ac186a43c0da5055acb59a0f31a7585582b43d8b065997fb81785e8a3"
+      "bytes": 12575,
+      "sha256": "dfee885531688fd674c330dc89ab06c078a82af0590d5099eac783802f7724c9"
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/demo/mutavex.wasm",
-      "bytes": 12595,
-      "sha256": "a95a05ffc62b8dc7877066b23a913b8fcd771c9e847f83231479d5af01f35600"
+      "bytes": 12449,
+      "sha256": "9dc800c26d679df22dd2cfbf4fdb2eb50374ff8b2f71a2b233dff3b3817ba81f"
     },
     {
       "path": "docs/demo/style.css",
@@ -292,8 +292,8 @@
     },
     {
       "path": "src/mutavex.c",
-      "bytes": 33596,
-      "sha256": "8352a1533572d2577afbb23b38bd6c0811ef13ea06662f8769c6515dd1f1185c"
+      "bytes": 34102,
+      "sha256": "0ef18f51188daeaabe37932c54e4ef7ec1a6bac85c24c286148cd0132926dd81"
     },
     {
       "path": "tests/test_derivation.c",
