@@ -32,6 +32,27 @@ When `MUTAVEX_BUILD_DUDECT_TEST=ON`, CMake fetches dudect from its pinned upstre
 
 The local browser demo was exercised in headless Microsoft Edge: five frozen-vector outputs (one per profile), 12 interface/input controls, and no non-local network requests. The test can be run with a local static server and Chromium-compatible DevTools endpoint using `node verification/test_browser_demo.cjs`; its sanitized result is in [`browser_demo_test.json`](../evidence/browser_demo_test.json).
 
+## Playground
+
+The demo is a local static page; GitHub Pages hosting is not configured. To rebuild its WebAssembly module from the production scalar C source, install Emscripten and run from the repository root:
+
+```sh
+emcc -O3 -std=c11 -I include src/mutavex.c docs/demo/wasm_api.c \
+  -sALLOW_MEMORY_GROWTH=1 \
+  -sEXPORTED_FUNCTIONS='["_mutavex_demo_derive","_malloc","_free"]' \
+  -sEXPORTED_RUNTIME_METHODS=HEAPU8 \
+  -sMODULARIZE=1 -sEXPORT_NAME=MutavexModule \
+  -o docs/demo/mutavex.js
+```
+
+Emscripten writes `docs/demo/mutavex.js` and `docs/demo/mutavex.wasm`. Serve the directory over HTTP (the page cannot load WebAssembly directly from `file://`) and open the local address:
+
+```sh
+python3 -m http.server 8000 --directory docs/demo
+```
+
+Open `http://localhost:8000/`. All key derivation remains in the browser.
+
 Selected Bitwuzla properties were UNSAT, including cell inversion, `b==c` identity, MSB differential, conditional XOR differential, and affine least-significant-bit relations. The unrestricted direct paired inverse query was UNKNOWN at its 30-second bound; the two cell inverse obligations compose to the pair inverse. CryptoMiniSat independently reported selected inverse and MSB differential negations UNSAT and controller equivalence SAT. The exact Bitwuzla/CryptoMiniSat findings and query times are in `evidence/formal_model_checks.json`. CLAASP/Sage concrete checking completed all 64 cell and 64 pair comparisons. Results are in `evidence/claasp_sage_verification.json`.
 
 ## Reproduction

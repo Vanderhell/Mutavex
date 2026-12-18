@@ -41,11 +41,11 @@ The default `Mutavex::mutavex` target is portable C11. Select the AVX2 library w
 
 ## Playground
 
-Try the [browser Playground](docs/demo/index.html). It runs the production scalar implementation compiled to WebAssembly, locally in the browser. The page does not transmit or persist entered keys. See the page for local serving and rebuild instructions.
+The [Playground source](docs/demo/index.html) runs the production scalar implementation compiled to WebAssembly. GitHub Pages hosting is not configured. Follow the [local serving and WebAssembly rebuild instructions](docs/VERIFICATION.md#playground) to run it on your machine; the page does not transmit or persist entered keys.
 
 ## Verification and performance
 
-Native and independent-reference checks cover supported inputs, frozen vectors, mathematical properties, and documented boundary cases. Selected cell properties were verified with Bitwuzla and CryptoMiniSat; the composed pair-inverse query was inconclusive. The retained bounded analyses include empirical and solver results with their limitations. They do not establish overall cryptographic security.
+Native and independent-reference checks cover supported inputs, frozen vectors, mathematical properties, and documented boundary cases. Independent verification has used Z3, Bitwuzla, CryptoMiniSat, CLAASP, and SageMath. Selected cell properties were solver-verified; the composed pair-inverse query was inconclusive. The retained bounded analyses include empirical and solver results with their limitations. They do not establish overall cryptographic security.
 
 On an AMD Ryzen 7 7730U with GCC 13.3.0 Release, measured AVX2 latency for a one-byte output ranged from 0.387 to 3.983 μs across key profiles; 4096-byte throughput ranged from 906.5 to 111.2 MiB/s. Results are specific to the recorded hardware and method. See [performance](docs/PERFORMANCE.md) for all profiles, raw data, and provenance.
 

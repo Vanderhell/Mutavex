@@ -51,7 +51,7 @@ jobs:
       - name: Configure
         shell: bash
         run: |
-          args=(-S . -B build -DBUILD_TESTING=ON -DMUTAVEX_BUILD_EXAMPLES=ON)
+          args=(-S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DMUTAVEX_BUILD_EXAMPLES=ON)
           if [[ "${{ matrix.backend }}" == avx2 ]]; then args+=(-DMUTAVEX_BUILD_AVX2=ON); fi
           if [[ "${{ matrix.compiler }}" == clang ]]; then export CC=clang; export CXX=clang++; fi
           if [[ "${{ matrix.compiler }}" == msvc ]]; then cmake -S . -B build -A x64 -DBUILD_TESTING=ON -DMUTAVEX_BUILD_EXAMPLES=ON $([[ "${{ matrix.backend }}" == avx2 ]] && echo -DMUTAVEX_BUILD_AVX2=ON); else cmake "${args[@]}"; fi
@@ -64,12 +64,12 @@ jobs:
         shell: bash
         run: |
           prefix="$RUNNER_TEMP/mutavex-install"
-          cmake -S . -B install-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
-          cmake --build install-build --config Release --parallel
-          cmake --install install-build --config Release --prefix "$prefix"
-          cmake -S examples/consumer -B consumer-build -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_BUILD_TYPE=Release
-          cmake --build consumer-build --config Release --parallel
-          ctest --test-dir consumer-build -C Release --output-on-failure
+          cmake -S . -B build-install -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build-install --config Release --parallel
+          cmake --install build-install --config Release --prefix "$prefix"
+          cmake -S examples/consumer -B build-consumer -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-consumer --config Release --parallel
+          ctest --test-dir build-consumer -C Release --output-on-failure
       - name: Verify evidence manifest
         run: python verification/verify_manifest.py .
 

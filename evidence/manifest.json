@@ -3,7 +3,7 @@
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
   "file_count_excluding_manifest": 80,
-  "source_fingerprint_sha256": "445cf493dd6ad7a45fec882115d76edca93352af37348e7cb07bf2ee7fe379a3",
+  "source_fingerprint_sha256": "df264e201d63bdb38108d47bdd34204e04a5202895b608093865440adfb04594",
   "files": [
     {
       "path": ".gitattributes",
@@ -12,8 +12,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 5788,
-      "sha256": "c849720d91ebc82809358242ae0bab80f17597f33763c631198006214d6916a0"
+      "bytes": 5815,
+      "sha256": "8cc7e0b46b9620530658816e8a4aa772a28daa07362f1771fb2a2dfb27b19eab"
     },
     {
       "path": ".gitignore",
@@ -37,8 +37,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3429,
-      "sha256": "aae835622dd757b085a2dff1137f0b72fd7d7b72dc01906d5295a45cd384a9a0"
+      "bytes": 3563,
+      "sha256": "79d61bb199364019df75b4cd02303e01e28172f864450162ed89265de7a53474"
     },
     {
       "path": "SECURITY.md",
@@ -82,8 +82,8 @@
     },
     {
       "path": "docs/VERIFICATION.md",
-      "bytes": 6899,
-      "sha256": "d290fea0da5a6ff7c0cef0d1f37657b0c9623dbfaac549208080c42417017be3"
+      "bytes": 7723,
+      "sha256": "6a7bbe5e24f98489321bbbf3ff8dec1270c2f887cad52155032bb7bbb1024677"
     },
     {
       "path": "docs/demo/app.js",
