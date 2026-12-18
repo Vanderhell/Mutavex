@@ -47,7 +47,7 @@ The [Playground source](docs/demo/index.html) runs the production scalar impleme
 
 Native and independent-reference checks cover supported inputs, frozen vectors, mathematical properties, and documented boundary cases. Independent verification has used Z3, Bitwuzla, CryptoMiniSat, CLAASP, and SageMath. Selected cell properties were solver-verified; the composed pair-inverse query was inconclusive. The retained bounded analyses include empirical and solver results with their limitations. They do not establish overall cryptographic security.
 
-In the matched hardened-build campaign on an AMD Ryzen 7 7730U with GCC 13.3.0 Release, AVX2 one-byte median latency ranged from 0.443 to 4.069 μs across key profiles; 4096-byte throughput ranged from 73.6 to 552.5 MiB/s. These are machine-specific measurements; the previous figures describe the pre-hardening build. See [performance](docs/PERFORMANCE.md) for per-profile comparisons, retained raw CSV data, and provenance.
+The newest matched secure-clearing comparison is retained with raw data, but unrelated CPU-bound work was active on other cores during those runs; it is treated as diagnostic, not as a reliable current-performance result. The short-output latency target is not established by that campaign. See [performance documentation](docs/PERFORMANCE.md) for its limitations and historical measurements, which are not current-performance claims.
 
 ## Documentation
 

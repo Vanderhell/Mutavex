@@ -30,5 +30,7 @@ void integral_reference_bind(const uint8_t key[16], const uint8_t context[32],
 void integral_reference_output_block(const uint32_t state[16], uint64_t index,
                                    uint8_t output[32])
 {
-    output_block(state, 16u, index, output);
+    uint32_t scratch[16];
+    output_block(state, scratch, 16u, index, output, 32u);
+    secure_zero_words32(scratch, 16u);
 }

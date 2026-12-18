@@ -1,0 +1,41 @@
+{
+  "purpose": "Confirm optimizer-resistant clear stores remain in optimized production objects",
+  "source_commit": "6d144aa09c108111f9d460d16d11581f3fe36ec0",
+  "source_sha256": "06023bdca5359cfa7ae165be6fad20851d5baf7f08bbb5a0b7d811d4923cc796",
+  "configurations": [
+    {
+      "compiler": "GCC 13.3.0",
+      "flags": "-O3 -DNDEBUG",
+      "inspector": "GNU objdump 2.42",
+      "objects": {
+        "scalar": "build-gcc-scalar/libmutavex.so",
+        "avx2": "build-ci-gcc-avx2/libmutavex_avx2.so"
+      },
+      "observed_scalar_clear": "mov DWORD PTR [rax],0x0",
+      "observed_avx2_clear": "vmovdqu YMMWORD PTR [r...],ymm...; unaligned 256-bit stores retained behind a compiler memory barrier"
+    },
+    {
+      "compiler": "Clang 18.1.3",
+      "flags": "-O3 -DNDEBUG",
+      "inspector": "GNU objdump 2.42",
+      "objects": {
+        "scalar": "build-ci-clang-scalar/libmutavex.so",
+        "avx2": "build-ci-clang-avx2/libmutavex_avx2.so"
+      },
+      "observed_scalar_clear": "mov DWORD PTR [rax+rcx*4+offset],0x0",
+      "observed_avx2_clear": "vmovdqu YMMWORD PTR [rsp+...],ymm...; unaligned 256-bit stores retained behind a compiler memory barrier"
+    },
+    {
+      "compiler": "MSVC 19.44.35230.0",
+      "flags": "/O2 /Ob2 /DNDEBUG",
+      "inspector": "DUMPBIN 14.44.35230",
+      "objects": {
+        "scalar": "build-msvc/Release/mutavex.dll",
+        "avx2": "build-msvc/Release/mutavex_avx2.dll"
+      },
+      "observed_scalar_clear": "C7 00 00 00 00 00; mov dword ptr [rax],0",
+      "observed_avx2_clear": "C5 FE 7F ...; vmovdqu ymmword ptr [...],ymm...; compiler barrier follows the clearing stores"
+    }
+  ],
+  "limitations": "These object inspections verify representative explicit-buffer stores in the listed builds only. They do not prove erasure of register values, compiler-generated spills, or memory outside the explicit buffers."
+}

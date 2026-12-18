@@ -2,8 +2,8 @@
   "format": "Mutavex source manifest 1",
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
-  "file_count_excluding_manifest": 85,
-  "source_fingerprint_sha256": "0f03e39c3962ecda3edc646805ceeb63eda81578c728519c87ba69749f2b8661",
+  "file_count_excluding_manifest": 106,
+  "source_fingerprint_sha256": "36b82ce430ab403696ddb02e7efa824b0acfc961a7049ef8c8f06ef6a96d0023",
   "files": [
     {
       "path": ".gitattributes",
@@ -37,8 +37,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3648,
-      "sha256": "2b3df68efe583908c8a92c346a14e77219536cc196871c8a5c5c5f14b4b14db7"
+      "bytes": 3657,
+      "sha256": "a11e949b2fe0d84b8ece4563260298dc4d629e136bd64ad03ed3d01dc67440b2"
     },
     {
       "path": "SECURITY.md",
@@ -72,13 +72,13 @@
     },
     {
       "path": "docs/PERFORMANCE.md",
-      "bytes": 8183,
-      "sha256": "1b9b43dd3acec0e0db324a193f35a2e8261d9434ef0368f882c0f0145c73dc83"
+      "bytes": 9977,
+      "sha256": "e76910566a8db51b0f7584b8a0994c5e3849210aba7698c862017da6c389c277"
     },
     {
       "path": "docs/SECURITY_ANALYSIS.md",
-      "bytes": 12737,
-      "sha256": "b374ec250f9d8b23972e7015f00ab895361147f4ac3a27e3026c265eb3d2a5ad"
+      "bytes": 13380,
+      "sha256": "f50bc13d3ec8ce7adc3d11fc6d6281cf5b98320d8d80ae5edf3a8224e742f6c1"
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/demo/mutavex.wasm",
-      "bytes": 12449,
-      "sha256": "9dc800c26d679df22dd2cfbf4fdb2eb50374ff8b2f71a2b233dff3b3817ba81f"
+      "bytes": 14016,
+      "sha256": "e218e63e17eca0468153230fe8e405356a81595f63bf9650a82bfc070bacec47"
     },
     {
       "path": "docs/demo/style.css",
@@ -154,6 +154,106 @@
       "path": "evidence/claasp_sage_verification.json",
       "bytes": 1048,
       "sha256": "0847bea7b2c5e0a40fad0de16416b1294712319ca7e9ed6b2c7ac3f05c2346f3"
+    },
+    {
+      "path": "evidence/clearing-recovery-r40-hardened-baseline-avx2.csv",
+      "bytes": 105613,
+      "sha256": "cacf7b80a2027834280ee73a31d0e69d46d446c7e8953e4ab7b32913993bdbec"
+    },
+    {
+      "path": "evidence/clearing-recovery-r40-hardened-baseline-scalar.csv",
+      "bytes": 106465,
+      "sha256": "437bdbed9265c4732294640b5c09404b59ec0f66b64b1f73cb4f51bd5ec23e59"
+    },
+    {
+      "path": "evidence/clearing-recovery-r40-optimized-hardened-avx2.csv",
+      "bytes": 105616,
+      "sha256": "bcec43d18768e4c29ff325a5a4c7d97ca5a446ee40ab305f1a5ca7ddcbb4f938"
+    },
+    {
+      "path": "evidence/clearing-recovery-r40-optimized-hardened-scalar.csv",
+      "bytes": 106527,
+      "sha256": "90c8d5ba9890ea76b0773a33fb21e875027ebe3115f5cf8a985531e6a37136dd"
+    },
+    {
+      "path": "evidence/clearing-recovery-r40-pre-hardening-avx2.csv",
+      "bytes": 105610,
+      "sha256": "45dce601568e77a7345ba66fdfa180d4c49ec1e920da051a6e5956e78ab95fc0"
+    },
+    {
+      "path": "evidence/clearing-recovery-r40-pre-hardening-scalar.csv",
+      "bytes": 106446,
+      "sha256": "f3fd7325d8e0ef775bbc323175f7ef4d19fefde0d8411d80dd19d49d18d8f72f"
+    },
+    {
+      "path": "evidence/clearing-recovery-r41-hardened-baseline-avx2.csv",
+      "bytes": 105590,
+      "sha256": "507ba8599c03faa3f29686523fd18cb2e0e8e50fbd301ce673d4ceb74176f813"
+    },
+    {
+      "path": "evidence/clearing-recovery-r41-hardened-baseline-scalar.csv",
+      "bytes": 106459,
+      "sha256": "42d9de0c1a093f9434058482a13b2fee99af6b7cfdd97fa0cba57dffd9824d97"
+    },
+    {
+      "path": "evidence/clearing-recovery-r41-optimized-hardened-avx2.csv",
+      "bytes": 105652,
+      "sha256": "f28169d88afcca29f4be7d6213d84fce50bf94636b552bee7f209811ac2ef4f6"
+    },
+    {
+      "path": "evidence/clearing-recovery-r41-optimized-hardened-scalar.csv",
+      "bytes": 106523,
+      "sha256": "9b72ce64253647d80ac134a254c06280991e883e05f6dc41fb361423f328d2cc"
+    },
+    {
+      "path": "evidence/clearing-recovery-r41-pre-hardening-avx2.csv",
+      "bytes": 105625,
+      "sha256": "599cc8b86be767935f7cbf424ce0731a3537508938352f47ec7ee0e27db04258"
+    },
+    {
+      "path": "evidence/clearing-recovery-r41-pre-hardening-scalar.csv",
+      "bytes": 106503,
+      "sha256": "1d39fb3ac9649047786e8eff5c4a48a442a15f517d0b18b01b2b3ad3180aea2c"
+    },
+    {
+      "path": "evidence/clearing-recovery-r42-hardened-baseline-avx2.csv",
+      "bytes": 105606,
+      "sha256": "5395c0cd8e5900f7003658d495cbd1574e975d454e5d54d2e00f7b825248ebaa"
+    },
+    {
+      "path": "evidence/clearing-recovery-r42-hardened-baseline-scalar.csv",
+      "bytes": 106483,
+      "sha256": "a459ef22e425e725348c8590dcda00891eb561bbaccf7004cb24895c3d1e4553"
+    },
+    {
+      "path": "evidence/clearing-recovery-r42-optimized-hardened-avx2.csv",
+      "bytes": 105586,
+      "sha256": "363c69df64926f255c5c213419981a9b5703369521c1de85843127d46f7756c1"
+    },
+    {
+      "path": "evidence/clearing-recovery-r42-optimized-hardened-scalar.csv",
+      "bytes": 106489,
+      "sha256": "d8ca7d34e31e12cb35e48af4c5e4c0f58af078b5d0bf6e5ab1c5cec1137d5382"
+    },
+    {
+      "path": "evidence/clearing-recovery-r42-pre-hardening-avx2.csv",
+      "bytes": 105654,
+      "sha256": "0442fb54ca24d36e1949ae5d24fa3438cb952739e3f4f5e6f62d794edb2cd8cc"
+    },
+    {
+      "path": "evidence/clearing-recovery-r42-pre-hardening-scalar.csv",
+      "bytes": 106544,
+      "sha256": "fe47a013503cf90153398775bd14e4f261dd0355693b5e045403025599206f01"
+    },
+    {
+      "path": "evidence/clearing_recovery_provenance.json",
+      "bytes": 3542,
+      "sha256": "0e353f7513e37a01739add52bc9ecae1d6b4ee919569489c490dfd24c6c6fddd"
+    },
+    {
+      "path": "evidence/clearing_recovery_summary.csv",
+      "bytes": 23525,
+      "sha256": "e5889104798322943fee9f00bc6ab1d7318e2b9257e8855dd19bef9f23c5a006"
     },
     {
       "path": "evidence/controller-configurations.csv.gz",
@@ -266,6 +366,11 @@
       "sha256": "7a1b4b82f279bfab3ea3c566cbdd1cd2549c9df622a1c41664f58f8deac01a8c"
     },
     {
+      "path": "evidence/secure_clear_machine_code.json",
+      "bytes": 1876,
+      "sha256": "3ccf364e3411125b25e25b53964e042cd01bcffc76ccfd556cba7c317e3b8bc5"
+    },
+    {
       "path": "evidence/single_derivation_avx2.csv",
       "bytes": 105580,
       "sha256": "48e3a7866db5caa9ffcef34e74207569c52f8fc2e957d42ee88d4fd2197f995d"
@@ -317,8 +422,8 @@
     },
     {
       "path": "src/mutavex.c",
-      "bytes": 34102,
-      "sha256": "0ef18f51188daeaabe37932c54e4ef7ec1a6bac85c24c286148cd0132926dd81"
+      "bytes": 36540,
+      "sha256": "06023bdca5359cfa7ae165be6fad20851d5baf7f08bbb5a0b7d811d4923cc796"
     },
     {
       "path": "tests/test_derivation.c",
@@ -352,8 +457,8 @@
     },
     {
       "path": "verification/integral_reference.c",
-      "bytes": 1247,
-      "sha256": "cf6683873cc4cc6ae1d29c495023be2326bdc5ce309b3ed613339ea179f7bd0d"
+      "bytes": 1326,
+      "sha256": "464454bcfc449909f3ce38837509f625d0ea660fa334919093e4801a8d9a15ec"
     },
     {
       "path": "verification/native_adapter.c",

@@ -5,6 +5,9 @@
 
 #if defined(MUTAVEX_USE_AVX2) && MUTAVEX_USE_AVX2
 #include <immintrin.h>
+#if defined(_MSC_VER)
+#include <intrin.h>
+#endif
 #endif
 
 #define GAMMA UINT32_C(0x9E3779B9)
@@ -19,15 +22,59 @@
 #define MUTAVEX_NOINLINE
 #endif
 
-static MUTAVEX_NOINLINE void secure_zero(void *buffer, size_t length)
+static inline void secure_zero_words32(uint32_t *buffer, size_t words)
 {
-    volatile unsigned char *p = (volatile unsigned char *)buffer;
-    while (length != 0u) {
-        *p = 0u;
+    volatile uint32_t *p = (volatile uint32_t *)(void *)buffer;
+    while (words >= 4u) {
+        p[0] = UINT32_C(0);
+        p[1] = UINT32_C(0);
+        p[2] = UINT32_C(0);
+        p[3] = UINT32_C(0);
+        p += 4;
+        words -= 4u;
+    }
+    while (words != 0u) {
+        *p = UINT32_C(0);
         ++p;
-        --length;
+        --words;
     }
 }
+
+#if defined(MUTAVEX_USE_AVX2) && MUTAVEX_USE_AVX2
+static inline void secure_zero_vectors256(void *buffer, size_t vectors)
+{
+    const __m256i zero = _mm256_setzero_si256();
+    unsigned char *p = (unsigned char *)buffer;
+    while (vectors >= 4u) {
+        _mm256_storeu_si256((__m256i *)(void *)(p + 0u), zero);
+        _mm256_storeu_si256((__m256i *)(void *)(p + 32u), zero);
+        _mm256_storeu_si256((__m256i *)(void *)(p + 64u), zero);
+        _mm256_storeu_si256((__m256i *)(void *)(p + 96u), zero);
+        p += 128u;
+        vectors -= 4u;
+    }
+    while (vectors != 0u) {
+        _mm256_storeu_si256((__m256i *)(void *)p, zero);
+        p += 32u;
+        --vectors;
+    }
+#if defined(_MSC_VER)
+    _ReadWriteBarrier();
+#elif defined(__GNUC__) || defined(__clang__)
+    __asm__ __volatile__("" : : "r"(buffer) : "memory");
+#endif
+}
+
+static inline void secure_zero_state(uint32_t *buffer, size_t words)
+{
+    secure_zero_vectors256(buffer, words / 8u);
+}
+#else
+static inline void secure_zero_state(uint32_t *buffer, size_t words)
+{
+    secure_zero_words32(buffer, words);
+}
+#endif
 
 #ifndef MUTAVEX_DIRECT_PAIR_TRAVERSAL
 #define MUTAVEX_DIRECT_PAIR_TRAVERSAL 1
@@ -91,6 +138,16 @@ static void store_le32(uint8_t *p, uint32_t x)
     p[1] = (uint8_t)(x >> 8);
     p[2] = (uint8_t)(x >> 16);
     p[3] = (uint8_t)(x >> 24);
+}
+
+static void store_le32_prefix(uint8_t *p, uint32_t x, size_t count)
+{
+    if (count == 4u) {
+        store_le32(p, x);
+        return;
+    }
+    for (size_t i = 0u; i < count; ++i)
+        p[i] = (uint8_t)(x >> (unsigned)(8u * i));
 }
 
 static inline uint32_t cell(uint32_t a, uint32_t b, uint32_t c)
@@ -545,31 +602,28 @@ static MUTAVEX_NOINLINE void output_batch8_avx2(const uint32_t *state, size_t n,
             }
     }
 #if MUTAVEX_DIRECT_SERIALIZATION
+    uint32_t values[8];
     for (size_t word = 0u; word < 8u; ++word) {
-        uint32_t values[8];
         _mm256_storeu_si256((__m256i *)(void *)values, z[word]);
         for (size_t lane = 0u; lane < 8u; ++lane)
-            store_le32(output + lane * 32u + word * 4u, values[lane]);
-        secure_zero(values, sizeof values);
+            store_le32_prefix(output + lane * 32u + word * 4u, values[lane], 4u);
     }
+    secure_zero_words32(values, 8u);
 #else
-    for (size_t lane = 0; lane < 8u; ++lane) {
-        for (size_t word = 0; word < 8u; ++word) {
-            uint32_t values[8];
+    uint32_t values[8];
+    for (size_t lane = 0u; lane < 8u; ++lane) {
+        for (size_t word = 0u; word < 8u; ++word) {
             _mm256_storeu_si256((__m256i *)(void *)values, z[word]);
             const size_t block_offset = lane * 32u + word * 4u;
             if (block_offset < remaining) {
-                uint8_t encoded[4];
-                store_le32(encoded, values[lane]);
                 const size_t count = remaining - block_offset < 4u ? remaining - block_offset : 4u;
-                memcpy(output + block_offset, encoded, count);
-                secure_zero(encoded, sizeof encoded);
+                store_le32_prefix(output + block_offset, values[lane], count);
             }
-            secure_zero(values, sizeof values);
         }
     }
+    secure_zero_words32(values, 8u);
 #endif
-    secure_zero(z, n * sizeof z[0]);
+    secure_zero_vectors256(z, n);
 }
 
 static void permute_stage_avx2(uint32_t *s, size_t n, uint32_t domain,
@@ -717,16 +771,19 @@ static void permute(uint32_t *s, size_t n, uint32_t domain)
 }
 
 #if !MUTAVEX_DIRECT_PAIR_TRAVERSAL
-static void output_block(const uint32_t *state, size_t n, uint64_t index,
-                         uint8_t out[32])
+static void output_block(const uint32_t *state, uint32_t *z, size_t n, uint64_t index,
+                         uint8_t *out, size_t take)
 {
-    uint32_t z[MAX_WORDS];
-    memcpy(z, state, n * sizeof(uint32_t));
+    if (z != state) memcpy(z, state, n * sizeof(uint32_t));
     z[n - 2u] ^= (uint32_t)index;
     z[n - 1u] ^= (uint32_t)(index >> 32);
     permute(z, n, UINT32_C(0x4F555450));
-    for (size_t i = 0; i < 8u; ++i) store_le32(out + 4u * i, z[i]);
-    secure_zero(z, n * sizeof z[0]);
+    size_t written = 0u;
+    for (size_t i = 0u; i < 8u && written < take; ++i) {
+        const size_t count = take - written < 4u ? take - written : 4u;
+        store_le32_prefix(out + written, z[i], count);
+        written += count;
+    }
 }
 #endif
 
@@ -742,17 +799,70 @@ static void output_block_prefix(uint32_t *z, size_t n, uint64_t index,
 #else
     permute_out_pruned_scalar(z, n, words, prepared);
 #endif
-    size_t written = 0;
-    for (size_t i = 0; i < words; ++i) {
+    size_t written = 0u;
+    for (size_t i = 0u; i < words; ++i) {
         const size_t count = take - written < 4u ? take - written : 4u;
-        uint8_t encoded[4];
-        store_le32(encoded, z[i]);
-        memcpy(out + written, encoded, count);
-        secure_zero(encoded, sizeof encoded);
+        store_le32_prefix(out + written, z[i], count);
         written += count;
     }
 }
 #endif
+
+static MUTAVEX_NOINLINE bool derive_output_blocks(uint32_t *state, size_t n,
+                                                  uint8_t *output,
+                                                  size_t output_len, int prepared)
+{
+    size_t produced = 0u;
+    uint64_t index = 0u;
+#if !MUTAVEX_DIRECT_PAIR_TRAVERSAL
+    (void)prepared;
+#endif
+#if MUTAVEX_DIRECT_PAIR_TRAVERSAL
+    uint32_t z[MAX_WORDS];
+    int z_used = 0;
+    while (produced < output_len) {
+#if MUTAVEX_USE_AVX2
+        if (output_len - produced >= 256u && index <= UINT64_MAX - UINT64_C(7)) {
+            output_batch8_avx2(state, n, index, output + produced,
+                               output_len - produced, prepared);
+            produced += 256u;
+            index += UINT64_C(8);
+            continue;
+        }
+#endif
+        const size_t take = output_len - produced < 32u ? output_len - produced : 32u;
+        memcpy(z, state, n * sizeof(uint32_t));
+        z_used = 1;
+        output_block_prefix(z, n, index, output + produced, take, prepared);
+        produced += take;
+        if (produced < output_len) {
+            if (index == UINT64_MAX) {
+                if (z_used) secure_zero_state(z, n);
+                return false;
+            }
+            ++index;
+        }
+    }
+#else
+    uint32_t z[MAX_WORDS];
+    int z_used = 0;
+    while (produced < output_len) {
+        const size_t take = output_len - produced < 32u ? output_len - produced : 32u;
+        output_block(state, z, n, index, output + produced, take);
+        z_used = 1;
+        produced += take;
+        if (produced < output_len) {
+            if (index == UINT64_MAX) {
+                if (z_used) secure_zero_state(z, n);
+                return false;
+            }
+            ++index;
+        }
+    }
+#endif
+    if (z_used) secure_zero_state(z, n);
+    return true;
+}
 
 bool mutavex_derive(const uint8_t *key, size_t key_len,
                     const uint8_t *context, size_t context_len,
@@ -781,17 +891,19 @@ bool mutavex_derive(const uint8_t *key, size_t key_len,
         offset += 32u;
     }
     {
-        uint8_t block[32] = {0};
         const size_t rem = context_len - offset;
-        if (rem != 0u) memcpy(block, context + offset, rem);
-        block[rem] = UINT8_C(0x80);
-        for (size_t i = 0; i < 8u; ++i) s[i] ^= load_le32(block + 4u * i);
-        secure_zero(block, sizeof block);
+        const size_t complete_words = rem / 4u;
+        const size_t tail_bytes = rem & 3u;
+        for (size_t i = 0u; i < complete_words; ++i)
+            s[i] ^= load_le32(context + offset + 4u * i);
+        uint32_t final_word = UINT32_C(0x80) << (unsigned)(8u * tail_bytes);
+        for (size_t j = 0u; j < tail_bytes; ++j)
+            final_word |= (uint32_t)context[offset + 4u * complete_words + j]
+                          << (unsigned)(8u * j);
+        s[complete_words] ^= final_word;
     }
     permute(s, n, UINT32_C(0x46494E4C));
 
-    size_t produced = 0;
-    uint64_t index = 0;
 #if MUTAVEX_DIRECT_PAIR_TRAVERSAL
     int prepared = 0;
 #if MUTAVEX_OUTPUT_PRECOMPUTATION
@@ -804,49 +916,20 @@ bool mutavex_derive(const uint8_t *key, size_t key_len,
         prepared = 1;
     }
 #endif
-    while (produced < output_len) {
-#if MUTAVEX_USE_AVX2
-        if (output_len - produced >= 256u && index <= UINT64_MAX - UINT64_C(7)) {
-            output_batch8_avx2(s, n, index, output + produced, output_len - produced, prepared);
-            produced += 256u;
-            index += UINT64_C(8);
-            continue;
-        }
-#endif
-        const size_t take = output_len - produced < 32u ? output_len - produced : 32u;
-        uint32_t z[MAX_WORDS];
-        uint32_t *work = z;
-        if (produced == 0u && output_len <= 32u) work = s;
-        else memcpy(work, s, n * sizeof(uint32_t));
-        output_block_prefix(work, n, index, output + produced, take, prepared);
-        if (work != s) secure_zero(z, n * sizeof z[0]);
-        produced += take;
-        if (produced < output_len) {
-            if (index == UINT64_MAX) {
-                secure_zero(s, n * sizeof s[0]);
-                return false;
-            }
-            ++index;
-        }
+    if (output_len <= 32u) {
+        output_block_prefix(s, n, 0u, output, output_len, prepared);
+        secure_zero_state(s, n);
+        return true;
     }
+    const bool output_ok = derive_output_blocks(s, n, output, output_len, prepared);
 #else
-    uint8_t block[32];
-    while (produced < output_len) {
-        output_block(s, n, index, block);
-        const size_t take = output_len - produced < sizeof block
-                                ? output_len - produced : sizeof block;
-        memcpy(output + produced, block, take);
-        secure_zero(block, sizeof block);
-        produced += take;
-        if (produced < output_len) {
-            if (index == UINT64_MAX) {
-                secure_zero(s, n * sizeof s[0]);
-                return false;
-            }
-            ++index;
-        }
+    if (output_len <= 32u) {
+        output_block(s, s, n, 0u, output, output_len);
+        secure_zero_state(s, n);
+        return true;
     }
+    const bool output_ok = derive_output_blocks(s, n, output, output_len, 0);
 #endif
-    secure_zero(s, n * sizeof s[0]);
-    return true;
+    secure_zero_state(s, n);
+    return output_ok;
 }

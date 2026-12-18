@@ -1,0 +1,67 @@
+{
+  "campaign": "matched interleaved buffer-clearing recovery benchmark",
+  "measurement_date_utc": "2026-12-18",
+  "hardware": "AMD Ryzen 7 7730U with Radeon Graphics",
+  "operating_system": "Ubuntu 24.04 under WSL2; Linux kernel 6.18.33.2-microsoft-standard-WSL2",
+  "compiler": "GCC 13.3.0",
+  "configuration": "Release; -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion; AVX2 additionally -mavx2",
+  "openssl": "3.0.13 EVP SHAKE256 comparator; comparator rows are present in raw CSV but excluded from Mutavex ratios",
+  "reference_source_commit": "b86b297658059b6506589f9aadc9f69d9d230c06",
+  "hardened_baseline_source_commit": "6d144aa09c108111f9d460d16d11581f3fe36ec0",
+  "candidate_base_commit": "6d144aa09c108111f9d460d16d11581f3fe36ec0",
+  "candidate_mutavex_source_sha256": "06023bdca5359cfa7ae165be6fad20851d5baf7f08bbb5a0b7d811d4923cc796",
+  "method": "Three independent execution rounds with each binary pinned to WSL logical CPU 1 (sibling CPU 0 was idle); binary order rotates by round. Each CSV has seven timed samples per workload. Identical benchmark source, deterministic key/context input, monotonic timer, warm-up, compiler flags, and host. Ratios use medians over 21 samples per group. Latency speedup is baseline latency divided by candidate latency; throughput ratio is candidate throughput divided by baseline throughput. During this campaign, unrelated CPU-bound test processes were active on other cores. Package-level power and thermal contention could not be excluded; these results are retained as diagnostic measurements and are not accepted as reliable performance claims or target verification.",
+  "matrix": {
+    "key_bytes": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "context_bytes": [
+      8,
+      64
+    ],
+    "output_bytes": [
+      1,
+      16,
+      32,
+      64,
+      136,
+      256,
+      1024,
+      4096
+    ],
+    "repetitions_per_round": 7,
+    "independent_rounds": 3,
+    "samples_per_implementation_workload": 21,
+    "rows_per_csv": 1120
+  },
+  "speedup_definitions": {
+    "latency_speedup_vs_pre_hardening": "median pre-hardening ns/op / median optimized-hardened ns/op",
+    "throughput_ratio_vs_pre_hardening": "median optimized-hardened bytes/s / median pre-hardening bytes/s",
+    "latency_speedup_vs_hardened_baseline": "median hardened-baseline ns/op / median optimized-hardened ns/op",
+    "throughput_ratio_vs_hardened_baseline": "median optimized-hardened bytes/s / median hardened-baseline bytes/s"
+  },
+  "raw_files": [
+    "clearing-recovery-r40-pre-hardening-scalar.csv",
+    "clearing-recovery-r40-pre-hardening-avx2.csv",
+    "clearing-recovery-r40-hardened-baseline-scalar.csv",
+    "clearing-recovery-r40-hardened-baseline-avx2.csv",
+    "clearing-recovery-r40-optimized-hardened-scalar.csv",
+    "clearing-recovery-r40-optimized-hardened-avx2.csv",
+    "clearing-recovery-r41-pre-hardening-scalar.csv",
+    "clearing-recovery-r41-pre-hardening-avx2.csv",
+    "clearing-recovery-r41-hardened-baseline-scalar.csv",
+    "clearing-recovery-r41-hardened-baseline-avx2.csv",
+    "clearing-recovery-r41-optimized-hardened-scalar.csv",
+    "clearing-recovery-r41-optimized-hardened-avx2.csv",
+    "clearing-recovery-r42-pre-hardening-scalar.csv",
+    "clearing-recovery-r42-pre-hardening-avx2.csv",
+    "clearing-recovery-r42-hardened-baseline-scalar.csv",
+    "clearing-recovery-r42-hardened-baseline-avx2.csv",
+    "clearing-recovery-r42-optimized-hardened-scalar.csv",
+    "clearing-recovery-r42-optimized-hardened-avx2.csv"
+  ]
+}
