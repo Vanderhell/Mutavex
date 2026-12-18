@@ -2,11 +2,28 @@
 
 All figures are measurements of this implementation, not general performance guarantees. Mutavex and SHAKE256 are compared for runtime only; no security equivalence is implied.
 
-## Secure-clearing recovery measurements
+## Current secure-clearing comparison
 
-A matched comparison was executed against the pre-hardening source `b86b297658059b6506589f9aadc9f69d9d230c06` and hardened source `6d144aa09c108111f9d460d16d11581f3fe36ec0`, using the current source fingerprint in [`clearing_recovery_provenance.json`](../evidence/clearing_recovery_provenance.json). It used GCC 13.3.0 Release (`-O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion`) on an AMD Ryzen 7 7730U under Ubuntu 24.04/WSL2, with AVX2 `-mavx2`; each source/backend was pinned to logical CPU 1, seven samples per workload, and rotated order over three rounds. The campaign covered five profiles, 8- and 64-byte contexts, and output lengths 1, 16, 32, 64, 136, 256, 1024, and 4096 bytes. It retained 18 raw CSV files and computes per-group medians and ratios in [`clearing_recovery_summary.csv`](../evidence/clearing_recovery_summary.csv).
+The current implementation at commit `5c53e627a3df4575304ec57956f0c538bcad7e58` was measured against pre-hardening source `b86b297658059b6506589f9aadc9f69d9d230c06` and hardened baseline `6d144aa09c108111f9d460d16d11581f3fe36ec0`. Source fingerprint, toolchain, inputs, and command details are in [`clearing_recovery_provenance.json`](../evidence/clearing_recovery_provenance.json); all 18 raw round/backend CSV files and a per-workload summary are retained in [`evidence`](../evidence/clearing_recovery_summary.csv). The campaign used GCC 13.3.0 Release (`-O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion`), AVX2 `-mavx2`, AMD Ryzen 7 7730U, Ubuntu 24.04 under WSL2, CPU affinity to one logical CPU, three interleaved rounds, and seven samples per workload per round. Each comparison therefore uses 21 observations per implementation and workload. The matrix covered five key lengths, contexts of 8 and 64 bytes, and outputs of 1, 16, 32, 64, 136, 256, 1024, and 4096 bytes. Ratios are calculated from medians; throughput retention is optimized-hardened throughput divided by pre-hardening throughput.
 
-Unrelated CPU-bound test processes were active on other cores during this measurement window. Package-level power and thermal contention could not be excluded, and measurements varied with run order. These data are therefore retained as diagnostic measurements, not accepted as reliable performance claims or evidence that either the 90% throughput objective or 5% short-output regression objective was met. This comparison does not establish those performance acceptance targets. The current short-output and throughput values must be remeasured on an otherwise idle host before they are presented as representative. Historical tables below remain labeled as pre-hardening measurements.
+The Windows Balanced power plan was active. Before the run, host CPU utilization was 1–3%; during it, twenty two-second samples showed total CPU utilization of 7.1–8.6% (mean 8.0%) and effective processor performance of 209.2–211.9% of the reported 2 GHz nominal frequency (mean 210.0%). WSL exposed no usable thermal sensor, so package temperature and thermal stability could not be independently confirmed. Results are matched measurements on this host, not universal performance guarantees.
+
+| Backend | Key bytes | 1-byte latency at 8-byte context, pre → hardened → current (ns) | Worst short-output regression¹ | Minimum 4096-byte throughput retention² |
+|---|---:|---:|---:|---:|
+| Scalar | 16 | 605.0 → 629.4 → 610.0 | 0.83% | 105.61% |
+| Scalar | 32 | 603.7 → 620.8 → 608.9 | 0.86% | 105.39% |
+| Scalar | 64 | 1368.4 → 1411.1 → 1371.7 | 0.32% | 101.34% |
+| Scalar | 128 | 3173.3 → 3271.9 → 3094.1 | 0.17% | 102.31% |
+| Scalar | 256 | 7344.6 → 7452.1 → 7285.3 | 0.03% | 99.91% |
+| AVX2 | 16 | 398.2 → 452.1 → 428.8 | 11.02% | 97.58% |
+| AVX2 | 32 | 394.4 → 453.2 → 427.7 | 12.88% | 95.75% |
+| AVX2 | 64 | 820.6 → 824.2 → 774.2 | -4.88% | 99.46% |
+| AVX2 | 128 | 1742.8 → 1805.5 → 1751.2 | 1.10% | 98.81% |
+| AVX2 | 256 | 4060.8 → 4066.7 → 3999.3 | -1.03% | 99.51% |
+
+¹ Maximum current-versus-pre-hardening latency regression among output lengths 1, 16, and 32 bytes and both tested context lengths. The 5% target is met for scalar, but not for AVX2 with 16- and 32-byte keys. ² Minimum across the two contexts for each row. Every backend/profile combination exceeds the 90% throughput target. Negative latency regression means the current measurement was faster than the reference.
+
+The scalar path met both targets. AVX2 met the throughput target for every profile; its two smallest key profiles did not meet the short-output latency target. Source inspection and isolated experiments evaluated volatile word/vector clearing, output-path inlining, aligned stores, and temporary-buffer handling. The variants did not reproducibly bring those two AVX2 profiles within 5%; no experimental variant was promoted to production. Secure clearing remains enabled. This is a performance target miss, not a reason to weaken clearing or alter the construction.
 
 ## Explicit-buffer clearing impact
 

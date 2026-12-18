@@ -47,7 +47,7 @@ The [Playground source](docs/demo/index.html) runs the production scalar impleme
 
 Native and independent-reference checks cover supported inputs, frozen vectors, mathematical properties, and documented boundary cases. Independent verification has used Z3, Bitwuzla, CryptoMiniSat, CLAASP, and SageMath. Selected cell properties were solver-verified; the composed pair-inverse query was inconclusive. The retained bounded analyses include empirical and solver results with their limitations. They do not establish overall cryptographic security.
 
-The newest matched secure-clearing comparison is retained with raw data, but unrelated CPU-bound work was active on other cores during those runs; it is treated as diagnostic, not as a reliable current-performance result. The short-output latency target is not established by that campaign. See [performance documentation](docs/PERFORMANCE.md) for its limitations and historical measurements, which are not current-performance claims.
+In a matched measurement on an AMD Ryzen 7 7730U, hardened builds retained at least 95.75% of pre-hardening 4096-byte throughput across the tested profiles and backends. Scalar short-output latency stayed within 0.9%; AVX2 latency exceeded the 5% target for 16- and 32-byte keys, reaching 12.88%. See [performance documentation](docs/PERFORMANCE.md) for per-profile results, methodology, and historical measurements.
 
 ## Documentation
 
