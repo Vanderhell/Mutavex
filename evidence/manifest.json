@@ -3,7 +3,7 @@
   "package_version": "0.1.0",
   "integrity_method": "SHA-256 over exact file bytes; source fingerprint hashes sorted UTF-8 POSIX paths, NUL, lowercase file SHA-256, and LF; manifest excluded",
   "file_count_excluding_manifest": 50,
-  "source_fingerprint_sha256": "05d3507d8545f89019004c4a4c0538e26a64a0ab005e439e0aa76a391e2b0a3c",
+  "source_fingerprint_sha256": "f8537ffad7939780c9b2d9b69d281f9c210f1c63d596bb4fa7e35c1fe157634c",
   "files": [
     {
       "path": ".gitattributes",
@@ -27,8 +27,8 @@
     },
     {
       "path": "LICENSE",
-      "bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      "bytes": 11385,
+      "sha256": "6405a9e5072f7fdc4e42714f6f59bae8f76fad0347a9b40869765429909b0192"
     },
     {
       "path": "README.md",
